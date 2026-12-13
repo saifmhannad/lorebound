@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lorebound</title>
+<meta name="claude:search" content="Lorebound is a fan-made daily rare-answer trivia climb about Elden Ring and its world, with streaks, a weekly season climb, hard mode, titles and a shareable picture card. Each answer lifts a glowing light up the trunk of a colossal golden tree, past ruined aqueducts, through drifting cloud and into a blazing crown; rarer answers climb higher. Full-screen painted scene with god rays and floating motes, a gold altitude rail, spirit-ally hints and an ember shop. Like Targon Climb or Krillion with a dark fantasy feel.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23070604'/%3E%3Cpath d='M16 29V4M16 15C13 11 9 9 5 9M16 15c3-4 7-6 11-6M16 10c-2-3-4-4-7-5M16 10c2-3 4-4 7-5M16 25c-3 2-7 3-11 3M16 25c3 2 7 3 11 3' stroke='%23e8c36a' stroke-width='1.6' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='17' r='2' fill='%23fff3c4'/%3E%3C/svg%3E">
+<meta name="description" content="A daily rare-answer trivia climb up a colossal golden tree. Name what others forget and carry your light to the crown. Fan-made, unofficial Elden Ring game.">
+<meta property="og:title" content="Lorebound · A trivia ascent of the Lands Between">
+<meta property="og:description" content="Daily Elden Ring trivia where rare answers climb higher. Can you reach the crown?">
+<meta property="og:image" content="https://saifmhannad.github.io/lorebound/preview.png">
+<meta property="og:url" content="https://saifmhannad.github.io/lorebound/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#070604">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--ink:#f1ead6;--soft:#c9bf9f;--dim:#8f866b;--gold:#e8c36a;--gold2:#fff1c2;--line:rgba(240,205,120,.32);--glass:rgba(14,12,7,.58)}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0;background:#16140c}
+body{color:var(--ink);font:17px/1.5 "EB Garamond",Georgia,serif;overflow:hidden}
+.c{font-family:Cinzel,Georgia,serif;letter-spacing:.08em}
+button,input{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0}
+button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+#w{position:fixed;inset:0;width:100%;height:100%;display:block}
+#vig{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,transparent 35%,rgba(5,4,2,.78) 100%)}
+#hurt{position:fixed;inset:0;pointer-events:none;opacity:0;background:radial-gradient(ellipse at 50% 50%,transparent 35%,rgba(90,10,10,.6))}
+#ov{position:fixed;left:0;right:0;top:20vh;text-align:center;pointer-events:none;z-index:4}
+#ov>div{display:inline-block;animation:ovr 2.6s ease forwards}
+#ov .t{font-family:Cinzel;font-size:clamp(40px,8vw,92px);letter-spacing:.14em;line-height:1;text-shadow:0 0 30px rgba(255,220,140,.55),0 2px 8px rgba(0,0,0,.6)}
+#ov .s{font-size:clamp(17px,2.2vw,22px);font-style:italic;color:var(--gold2);text-shadow:0 1px 6px rgba(0,0,0,.8);margin-top:8px}
+@keyframes ovr{0%{opacity:0;transform:translateY(10px);filter:blur(6px)}15%{opacity:1;transform:none;filter:none}78%{opacity:1}100%{opacity:0;transform:translateY(-8px)}}
+#toast{position:fixed;left:50%;top:9vh;transform:translateX(-50%);z-index:4;pointer-events:none;text-align:center;opacity:0;transition:opacity .8s}
+#toast.on{opacity:1}
+#toast small{display:block;font-size:13px;letter-spacing:.3em;color:var(--gold);font-family:Cinzel}
+#toast{width:min(90vw,700px)}#toast span{font-family:Cinzel;font-size:clamp(22px,3vw,32px);letter-spacing:.12em;color:var(--gold2);text-shadow:0 0 18px rgba(255,220,140,.5),0 2px 6px #000}
+</style>
+<style>
+#intro{position:fixed;inset:0;z-index:20;background:radial-gradient(ellipse at 50% 42%,#1a140a 0%,#070604 45%,#000 80%);display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity 1.4s ease,filter 1.4s ease;overflow:hidden}
+#intro.gone{opacity:0;filter:brightness(2.2) blur(8px);pointer-events:none}
+#icv{position:absolute;inset:0;width:100%;height:100%}
+#sig{position:relative;width:min(260px,52vw);height:auto;margin-bottom:18px;opacity:.95;filter:drop-shadow(0 0 18px rgba(255,200,110,.45))}
+#sig path,#sig circle{fill:none;stroke:url(#sg);stroke-linecap:round;stroke-dasharray:var(--l);stroke-dashoffset:var(--l);animation:draw 3.2s cubic-bezier(.4,0,.2,1) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+#sig .seed{fill:#fff3c4;stroke:none;opacity:0;animation:seed 1.6s 2.4s ease forwards}
+@keyframes seed{to{opacity:1}}
+#iname{position:relative;font-family:Cinzel,Georgia,serif;font-weight:400;font-size:clamp(40px,10.5vw,112px);letter-spacing:.1em;margin:0;line-height:1;background:linear-gradient(180deg,#fff4cf 0%,#e8c36a 42%,#9a7330 58%,#e1b965 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 22px rgba(255,200,110,.35)) drop-shadow(0 4px 6px rgba(0,0,0,.9));opacity:0;animation:rise 2.4s 1.2s ease forwards}
+@keyframes rise{from{opacity:0;letter-spacing:.24em}to{opacity:1;letter-spacing:.1em}}
+#isub{position:relative;font-style:italic;color:#bfb08a;font-size:clamp(15px,2vw,19px);margin:14px 0 0;opacity:0;animation:rise2 1.6s 2.6s ease forwards}
+@keyframes rise2{to{opacity:1}}
+#imenu{position:relative;display:flex;flex-direction:column;align-items:center;margin-top:clamp(30px,7vh,70px);opacity:0;animation:rise2 1.4s 3.2s ease forwards}
+#imenu button{position:relative;min-width:240px;min-height:44px;padding:8px 24px;font-family:Cinzel,Georgia,serif;font-size:16px;letter-spacing:.18em;color:#a89b78;transition:color .3s}
+#imenu button::before{content:"";position:absolute;left:50%;top:50%;width:150%;height:100%;transform:translate(-50%,-50%) scaleX(.4);background:radial-gradient(ellipse,rgba(255,210,130,.22),transparent 70%);opacity:0;transition:.35s}
+#imenu button:hover,#imenu button:focus-visible,#imenu button.sel{color:#fff1c2;outline:0;text-shadow:0 0 12px rgba(255,210,130,.6)}
+#imenu button:hover::before,#imenu button:focus-visible::before,#imenu button.sel::before{opacity:1;transform:translate(-50%,-50%) scaleX(1)}
+#ifoot{position:absolute;left:0;right:0;bottom:14px;text-align:center;font-size:12px;color:#6d6450;padding:0 12px}
+#iver{position:absolute;right:16px;bottom:14px;font-size:11px;color:#6d6450;text-align:right;line-height:1.5}
+@media(max-width:600px){#iver{display:none}#ifoot{bottom:10px}}
+</style>
+<div id="intro">
+ <canvas id="icv" aria-hidden="true"></canvas>
+ <svg id="sig" viewBox="0 0 300 240" aria-hidden="true"><defs><linearGradient id="sg" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="0" y2="240"><stop offset="0" stop-color="#fff3c4"/><stop offset=".6" stop-color="#e8b54a"/><stop offset="1" stop-color="#8a6420"/></linearGradient></defs>
+  <path style="--l:240" stroke-width="2.2" d="M150 228V20"/>
+  <path style="--l:160" stroke-width="1.4" d="M150 120C130 96 104 82 70 78M150 120c20-24 46-38 80-42"/>
+  <path style="--l:140" stroke-width="1.2" d="M150 86c-14-18-30-28-52-32M150 86c14-18 30-28 52-32"/>
+  <path style="--l:110" stroke-width="1" d="M150 56c-8-12-18-18-30-22M150 56c8-12 18-18 30-22"/>
+  <path style="--l:160" stroke-width="1.2" d="M150 196c-18 10-44 16-78 18M150 196c18 10 44 16 78 18"/>
+  <path style="--l:120" stroke-width="1" d="M150 212c-10 8-26 14-46 16M150 212c10 8 26 14 46 16"/>
+  <circle class="seed" cx="150" cy="138" r="5"/><circle class="seed" cx="70" cy="78" r="2.5"/><circle class="seed" cx="230" cy="78" r="2.5"/><circle class="seed" cx="98" cy="54" r="2"/><circle class="seed" cx="202" cy="54" r="2"/><circle class="seed" cx="150" cy="16" r="3"/>
+ </svg>
+ <h1 id="iname">LOREBOUND</h1>
+ <p id="isub">A trivia ascent of the Lands Between</p>
+ <div id="imenu"><button id="ibeg" class="sel">Begin</button><button id="isys">System</button></div>
+ <div id="ifoot">Fan-made and unofficial. Not affiliated with FromSoftware or Bandai Namco.</div>
+</div>
+<canvas id="w" aria-hidden="true"></canvas><div id="vig"></div><div id="hurt"></div><div id="ov"></div>
+<div id="toast"><small>Now ascending</small><span id="tn"></span></div>
+
+<style>
+#hud{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;justify-content:space-between;align-items:flex-start;padding:16px 20px;pointer-events:none;opacity:0;transition:opacity .6s}
+body.play #hud{opacity:1}
+#brand{font-size:18px;color:var(--gold2);text-shadow:0 0 14px rgba(255,220,140,.5),0 1px 4px #000}
+#alt{font-size:15px;font-style:italic;color:var(--ink);text-shadow:0 1px 4px #000}
+#cog,#snd{pointer-events:auto;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--glass);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:grid;place-items:center}
+#rail{position:fixed;right:28px;top:14vh;height:44vh;width:2px;z-index:5;background:linear-gradient(transparent,var(--line) 8%,var(--line) 92%,transparent);opacity:0;transition:opacity .6s;pointer-events:none}
+body.play #rail,body.done #rail{opacity:1}
+.lm{position:absolute;right:-4px;transform:translateY(50%);display:flex;align-items:center;gap:10px;white-space:nowrap;flex-direction:row-reverse}
+.lm i{width:10px;height:1px;background:var(--gold)}
+.lm span{font-family:Cinzel;font-size:12px;letter-spacing:.12em;color:#e6dcc0;opacity:.7;text-shadow:0 1px 4px #000,0 0 8px #000;transition:color .4s}
+.lm.on span{color:var(--gold2);opacity:1}
+#mk{position:absolute;right:-7px;width:16px;height:16px;transform:translateY(50%) rotate(45deg);background:var(--gold2);box-shadow:0 0 14px 4px rgba(255,220,140,.7);transition:bottom 1.8s cubic-bezier(.4,0,.2,1)}
+@media(max-width:700px){.lm span{display:none}.lm.cur span{display:block}#rail{right:18px;top:12vh;height:32vh}}
+#panel{position:fixed;left:50%;bottom:calc(18px + var(--kb,0px));transform:translateX(-50%) translateY(20px);width:min(700px,calc(100vw - 24px));z-index:5;background:var(--glass);backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2);border:1px solid var(--line);box-shadow:0 20px 60px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,230,170,.12);padding:16px 20px 14px;display:flex;flex-direction:column;gap:10px;opacity:0;pointer-events:none;transition:opacity .6s,transform .6s}
+body.play #panel{opacity:1;pointer-events:auto;transform:translateX(-50%)}
+#panel::before,#panel::after{content:"";position:absolute;left:50%;width:9px;height:9px;transform:translateX(-50%) rotate(45deg);background:#1a170e;border:1px solid var(--gold)}
+#panel::before{top:-5px}#panel::after{bottom:-5px}
+#top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+#pips{display:flex;gap:7px}
+#pips i{width:9px;height:9px;transform:rotate(45deg);border:1px solid var(--line);transition:background .4s,box-shadow .4s}
+#pips i.cur{border-color:var(--gold2);box-shadow:0 0 8px var(--gold)}
+#trial{font-size:13px;color:var(--soft);margin-left:4px}
+#clock{font-family:Cinzel;font-size:18px;color:var(--gold2);min-width:2ch;text-align:right}#clock.low{color:#ff7a6a}
+#tbar{height:1px;background:rgba(240,205,120,.15)}#tb{display:block;height:100%;width:100%;background:var(--gold2);box-shadow:0 0 8px var(--gold)}
+#q{font-family:Cinzel;font-size:clamp(19px,2.6vw,27px);line-height:1.22;text-align:center;min-height:1.25em;color:var(--gold2);text-shadow:0 0 20px rgba(255,220,140,.25)}
+#f{display:flex;gap:10px}
+#in{flex:1;min-height:52px;background:rgba(0,0,0,.25);border:1px solid rgba(240,205,120,.18);padding:0 16px;font-size:20px;font-style:italic;transition:border-color .2s,background .2s}
+#in:focus{outline:0;border-color:var(--gold);background:rgba(0,0,0,.35)}
+#f.bad #in{animation:no .35s;border-color:#e0605a}
+@keyframes no{25%,75%{transform:translateX(-6px)}50%{transform:translateX(6px)}}
+.btn{min-height:52px;padding:0 22px;border:1px solid var(--line);background:linear-gradient(rgba(240,205,120,.16),rgba(240,205,120,.04));font-family:Cinzel;font-size:15px;letter-spacing:.12em;color:var(--gold2);transition:background .2s,border-color .2s,box-shadow .2s}
+.btn:hover{border-color:var(--gold);box-shadow:0 0 16px rgba(240,205,120,.25)}
+.btn:disabled{opacity:.35;cursor:default;box-shadow:none}
+#nx{display:none;flex:1;animation:gl 1.6s ease-in-out infinite}
+@keyframes gl{50%{box-shadow:0 0 22px rgba(240,205,120,.4)}}
+#log{max-height:92px;overflow-y:auto;display:flex;flex-direction:column;gap:4px;-webkit-mask:linear-gradient(transparent,#000 12px);mask:linear-gradient(transparent,#000 12px);padding-top:6px}
+#log:empty{display:none}
+.ln{font-size:15.5px;line-height:1.38;animation:up .3s ease-out}
+@keyframes up{from{opacity:0;transform:translateY(4px)}}
+.ln b{font-family:Cinzel;font-size:11.5px;letter-spacing:.1em;color:var(--gold);margin-right:8px;font-weight:600}
+.ln.n{font-style:italic;color:#e4dbc0}.ln.me{align-self:flex-end}.ln.x{color:#a58080;text-decoration:line-through}.ln.sys{color:var(--dim);font-size:14px}
+.ln.h{border-left:1px solid var(--gold);padding-left:10px}
+.ln code{display:block;font-family:Cinzel;font-size:21px;letter-spacing:.26em;color:var(--gold2);overflow-wrap:anywhere}
+.ln em{font-style:normal;color:var(--gold2)}
+#bot{display:flex;gap:8px;align-items:center;flex-wrap:wrap;border-top:1px solid rgba(240,205,120,.12);padding-top:10px}
+#emb{font-family:Cinzel;font-size:17px;color:var(--gold2);display:flex;align-items:center;gap:8px}
+.sm{min-height:44px;padding:0 14px;font-size:12.5px}.sm.used{border-color:var(--gold);color:var(--gold)}
+#panel .sh{display:none}#modal{background:rgba(8,6,3,.88)}
+@media(max-width:600px){#toast{top:13vh}#toast span{font-size:20px}#ov{top:22vh}#panel .lg{display:none}#panel .sh{display:inline}#bot{flex-wrap:nowrap}.sm{padding:0 10px}#go{padding:0 14px}.ln code{font-size:18px;letter-spacing:.08em}#q{font-size:19px}#panel{bottom:calc(8px + var(--kb,0px));padding:12px 14px 10px;gap:8px}#in{min-height:48px;font-size:18px}.btn{min-height:48px;padding:0 16px}#log{max-height:96px}#pips{gap:5px}}
+#allies{position:fixed;left:50%;bottom:0;transform:translate(-50%,105%);width:min(560px,100vw);z-index:8;max-height:72vh;display:flex;flex-direction:column;background:rgba(16,14,8,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-bottom:0;transition:transform .4s cubic-bezier(.2,1,.3,1)}
+#allies.on{transform:translate(-50%,0)}
+#allies header{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid rgba(240,205,120,.12)}
+#alist{overflow-y:auto;padding:6px 10px 14px}
+.al{display:flex;gap:14px;align-items:center;width:100%;text-align:left;padding:12px;border-bottom:1px solid rgba(255,255,255,.04)}
+.al:hover{background:rgba(240,205,120,.07)}
+.al .g{width:36px;height:36px;flex:none;border-radius:50%;background:radial-gradient(circle,var(--c),transparent 70%);box-shadow:0 0 14px var(--c)}
+.al b{font-family:Cinzel;font-size:15px;display:block;font-weight:600}.al small{color:var(--soft);font-size:14px}
+.al em{margin-left:auto;font-size:13px;white-space:nowrap;color:var(--dim);font-style:normal}.al em.y{color:var(--gold2)}
+</style>
+<div id="hud"><div><div id="brand" class="c">Lorebound</div><div id="ttl2" class="c" style="font-size:11px;letter-spacing:.2em;color:var(--gold);text-shadow:0 1px 4px #000"></div><div id="alt"></div></div><div style="display:flex;gap:8px;pointer-events:auto"><button id="cog" aria-label="Settings"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#f0d08a" stroke-width="1.6"><circle cx="12" cy="12" r="3.2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg></button><button id="snd" aria-label="Music on or off"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13" stroke="#f0d08a" stroke-width="1.6" fill="none"/><circle cx="6" cy="18" r="3" fill="#f0d08a"/><circle cx="18" cy="16" r="3" fill="#f0d08a"/><path id="sndx" d="M3 3l18 18" stroke="#ff7a6a" stroke-width="2"/></svg></button></div></div>
+<div id="rail"><div id="lms"></div><div id="mk"></div></div>
+<div id="panel">
+ <div id="top"><div style="display:flex;align-items:center;gap:10px"><div id="pips"></div><span id="trial" class="c">Trial 1 of 7</span></div><span id="clock">25</span></div>
+ <div id="tbar"><span id="tb"></span></div>
+ <div id="q"></div>
+ <form id="f" autocomplete="off"><input id="in" placeholder="Your answer…" maxlength="60" aria-label="Your answer" autocapitalize="off" spellcheck="false"><button class="btn" id="go">Climb</button><button class="btn" type="button" id="nx">Onward</button></form>
+ <div id="log" aria-live="polite"></div>
+ <div id="bot"><div id="emb"><svg width="14" height="14" viewBox="0 0 24 24"><path d="M12 1l4 11-4 11-4-11z" fill="#f0d08a"/></svg><span id="embn">0</span><span id="held"></span></div><div id="fl" title="Golden flasks"></div><span style="margin-right:auto"></span><button class="btn sm" id="sumb" type="button"><span class="lg">Summon ally</span><span class="sh">Ally</span> · 25</button><button class="btn sm" id="linb" type="button"><span class="lg">Linger </span>+10s · 30</button></div>
+</div>
+<div id="allies"><header><span class="c" style="font-size:18px;color:var(--gold2)">Summon a spirit ally</span><button class="btn sm" id="ax" type="button">Dismiss</button></header><div id="alist"></div></div>
+
+<style>
+.scr{position:fixed;inset:0;z-index:9;display:flex;align-items:center;justify-content:center;padding:18px;background:radial-gradient(ellipse at 50% 55%,rgba(12,10,5,.15),rgba(12,10,5,.72) 75%);opacity:0;pointer-events:none;transition:opacity .7s}
+.scr.on{opacity:1;pointer-events:auto}
+.mn{width:min(560px,100%);max-height:calc(100dvh - 36px);overflow-y:auto;overflow-x:hidden;text-align:center;padding:6px;overflow-wrap:anywhere}
+.strip{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:0 0 14px}
+.strip span{flex:1 1 0;min-width:90px;padding:8px 6px;border:1px solid rgba(240,205,120,.18);background:rgba(10,8,4,.35);font-size:13px;color:var(--soft);font-style:italic;text-shadow:0 1px 4px #000}
+.strip b{display:block;font-family:Cinzel;font-style:normal;font-size:20px;color:var(--gold2);font-weight:400}
+.worn{font-family:Cinzel;letter-spacing:.2em;color:var(--gold);font-size:14px;margin:-4px 0 10px;text-shadow:0 1px 6px #000}
+.bars{display:flex;flex-direction:column;gap:6px;margin:6px 0 14px;text-align:left}
+.br{display:grid;grid-template-columns:7.5em minmax(0,1fr) 2.5em;gap:10px;align-items:center;font-size:14px}
+.br span{font-family:Cinzel;font-size:13px}.br i{height:8px;background:rgba(255,255,255,.06);display:block}.br em{display:block;height:100%;box-shadow:0 0 8px currentColor}.br b{text-align:right;font-weight:400}
+.h3{font-family:Cinzel;font-weight:400;letter-spacing:.14em;color:var(--gold);font-size:15px;margin:8px 0}
+.tl{display:flex;flex-direction:column;gap:6px;text-align:left}
+.tl div{display:flex;align-items:center;gap:10px;padding:8px 10px;border:1px solid rgba(240,205,120,.1);opacity:.55}.tl div.has{opacity:1;border-color:rgba(240,205,120,.3)}
+.tl span{flex:1}.tl b{font-family:Cinzel;font-weight:600;display:block;font-size:14px;color:var(--gold2)}.tl small{color:var(--soft);font-size:13.5px}
+.tl button{min-height:40px;padding:0 14px;border:1px solid var(--line);font-family:Cinzel;font-size:12px;color:var(--gold2)}.tl button.eqd{background:rgba(240,205,120,.2)}.tl em{font-size:13px;color:var(--dim)}
+.newt{display:flex;flex-direction:column;gap:4px;margin:0 0 12px;color:var(--gold2);font-style:italic}.newt b{font-family:Cinzel;font-style:normal}
+.dl{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:0 0 10px}.dl span{padding:6px 10px;border:1px solid rgba(240,205,120,.2);font-family:Cinzel;color:var(--gold2)}.dl small{display:block;font-family:"EB Garamond";color:var(--soft);font-size:12px}
+.scr.low{align-items:flex-end;background:linear-gradient(transparent 50%,rgba(12,10,5,.6))}
+#mm img{width:min(100%,340px);display:block;margin:0 auto;border:1px solid var(--line);box-shadow:0 10px 40px rgba(0,0,0,.6)}
+#mm .row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+.lore{color:#d9cfb2}
+.ln s{color:var(--dim);text-decoration-color:rgba(255,120,100,.6)}.fix{color:var(--gold2);text-shadow:0 0 10px rgba(255,210,130,.6);animation:fx .6s ease}@keyframes fx{from{opacity:0;filter:blur(3px)}}
+#in.fixd{color:var(--gold2);border-color:var(--gold);box-shadow:0 0 18px rgba(240,205,120,.3);transition:none}
+#home .mn{container-type:inline-size}.ttl.one{white-space:nowrap;overflow-wrap:normal;font-size:min(96px,11.5cqw);letter-spacing:.1em}
+.olist{display:flex;flex-direction:column;text-align:left;margin:0 0 8px}
+.orow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) 2em;align-items:center;gap:14px;padding:12px 10px;position:relative;border-bottom:1px solid rgba(240,205,120,.08)}
+.orow:has(.seg),.orow:has(#rst){grid-template-columns:minmax(0,1fr) auto}
+.orow::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 30% 50%,rgba(255,220,140,.14),transparent 70%);opacity:0;transition:.3s;pointer-events:none}
+.orow:hover::before,.orow:focus-within::before{opacity:1}
+.orow span{font-family:Cinzel;font-size:14px;letter-spacing:.08em;color:#efe4c4}.orow b{font-family:Cinzel;font-weight:400;color:var(--gold2);text-align:right}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:28px;background:transparent;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:2px;background:linear-gradient(90deg,var(--gold),rgba(240,205,120,.2))}
+input[type=range]::-moz-range-track{height:2px;background:rgba(240,205,120,.3)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;margin-top:-6px;background:var(--gold2);transform:rotate(45deg);box-shadow:0 0 10px var(--gold);border:0}
+input[type=range]::-moz-range-thumb{width:12px;height:12px;background:var(--gold2);transform:rotate(45deg);border:0;border-radius:0;box-shadow:0 0 10px var(--gold)}
+.seg{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+.seg button{min-height:40px;padding:0 12px;font-family:Cinzel;font-size:12.5px;letter-spacing:.08em;color:var(--soft);border:1px solid rgba(240,205,120,.15)}
+.seg button[aria-pressed=true]{color:var(--gold2);border-color:var(--gold);background:rgba(240,205,120,.14)}
+.lv{display:flex;flex-direction:column;gap:8px;text-align:left;margin:4px 0 10px}
+.lv div{display:flex;gap:12px;align-items:center;padding:12px;border:1px solid rgba(240,205,120,.15);background:rgba(0,0,0,.2)}
+.lv span{flex:1}.lv b{font-family:Cinzel;font-weight:600;color:var(--gold2);display:block}.lv b i{font-style:normal;font-weight:400;margin-left:6px}.lv b em{font-style:normal;font-weight:400;color:var(--dim);font-size:13px;margin-left:4px}.lv small{color:var(--soft);font-size:14px}
+.lv button{min-height:44px;padding:0 16px;border:1px solid var(--line);font-family:Cinzel;font-size:12.5px;letter-spacing:.1em;color:var(--gold2);background:rgba(240,205,120,.1)}.lv button:disabled{opacity:.35;cursor:default}
+.gl{width:70px;height:70px;margin:0 auto 6px;border-radius:50%;background:radial-gradient(circle,#fff 0 6%,rgba(255,220,140,.9) 14%,rgba(255,200,100,.25) 40%,transparent 70%);animation:gp 2.4s ease-in-out infinite}
+@keyframes gp{50%{transform:scale(1.15);opacity:.8}}
+#fl{display:flex;gap:4px;margin-right:6px}#fl i{width:10px;height:16px;border-radius:2px 2px 5px 5px;border:1px solid var(--line);display:block}#fl i.f{background:linear-gradient(#fff3c4,#e8b54a);box-shadow:0 0 8px rgba(255,210,110,.7)}
+#held{font-size:13px;color:#ffb070;margin-left:4px}
+.fq{display:flex;gap:8px;margin-top:6px}
+.fin p{margin:6px 0;font-size:clamp(17px,2.4vw,22px);font-style:italic;color:#efe4c4;text-shadow:0 2px 10px #000,0 0 20px rgba(0,0,0,.8);opacity:0;animation:fp 1.4s ease forwards}
+.fin p.c{font-family:Cinzel;font-style:normal;font-size:clamp(20px,5.2vw,52px);letter-spacing:.1em;white-space:nowrap;color:#fff4cf;text-shadow:0 0 30px rgba(255,220,140,.8),0 2px 10px #000}
+.fin p.t{font-family:Cinzel;font-style:normal;letter-spacing:.3em;color:var(--gold);font-size:15px;margin-top:12px}
+.fin .op{opacity:0;animation:fp 1s ease forwards}
+@keyframes fp{from{opacity:0;transform:translateY(8px);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
+.op.mer{color:#ffc58a}.op.mer small{color:#d9a873}
+.lant{width:46px;height:62px;margin:0 auto 8px;border:1px solid var(--gold);border-radius:10px 10px 4px 4px;background:radial-gradient(circle at 50% 55%,#fff3c4 0 10%,rgba(255,170,80,.75) 30%,rgba(255,140,60,.1) 70%);box-shadow:0 0 30px rgba(255,170,80,.5);animation:gp 3s ease-in-out infinite}
+.code{font-family:Cinzel;font-size:clamp(18px,4vw,26px);letter-spacing:.12em;color:var(--gold2);padding:12px;border:1px solid var(--line);background:rgba(0,0,0,.3);margin:6px 0 10px}
+.chi{width:100%;min-height:52px;background:rgba(0,0,0,.3);border:1px solid var(--line);padding:0 14px;font-family:Cinzel;font-size:18px;letter-spacing:.08em;color:var(--gold2);text-align:center;margin-bottom:6px}
+.chi:focus{outline:0;border-color:var(--gold)}
+.ttl{font-family:Cinzel;font-weight:400;font-size:clamp(34px,10.5vw,96px);letter-spacing:.12em;line-height:1;margin:0;color:var(--gold2);text-shadow:0 0 40px rgba(255,220,140,.6),0 3px 14px rgba(0,0,0,.6)}
+.rule{width:min(360px,80%);height:1px;margin:18px auto;background:linear-gradient(90deg,transparent,var(--gold),transparent);position:relative}
+.rule::after{content:"";position:absolute;left:50%;top:-4px;width:7px;height:7px;transform:translateX(-50%) rotate(45deg);border:1px solid var(--gold);background:#1a170e}
+.sub{font-style:italic;color:var(--ink);font-size:19px;margin:0 auto 24px;max-width:40ch;text-shadow:0 1px 8px rgba(0,0,0,.8)}
+.op{display:block;width:100%;padding:12px 10px;font-family:Cinzel;font-size:20px;letter-spacing:.14em;color:#efe4c4;position:relative;text-shadow:0 1px 8px rgba(0,0,0,.9);transition:color .2s,text-shadow .2s}
+.op small{display:block;font-family:"EB Garamond";font-style:italic;font-size:15px;letter-spacing:0;color:var(--soft)}
+.op::before{content:"";position:absolute;left:0;right:0;top:50%;height:50px;transform:translateY(-50%) scaleX(.3);background:radial-gradient(ellipse,rgba(255,220,140,.25),transparent 70%);opacity:0;transition:.3s}
+.op:hover,.op:focus-visible{color:var(--gold2);text-shadow:0 0 16px rgba(255,220,140,.8);outline:0}
+.op:hover::before,.op:focus-visible::before{opacity:1;transform:translateY(-50%) scaleX(1)}
+.tiers{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;margin:22px 0 8px;font-size:14px;color:var(--soft);text-shadow:0 1px 4px #000}
+.tiers b{display:block;font-family:Cinzel;font-weight:600;font-size:14px}
+.fine{font-size:13px;color:var(--soft);margin-top:16px;line-height:1.45;text-shadow:0 1px 4px #000}
+.card{background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);padding:22px 20px}
+.big{font-family:Cinzel;font-size:clamp(50px,10vw,84px);color:var(--gold2);line-height:1;text-shadow:0 0 30px rgba(255,220,140,.45)}
+.rk{font-family:Cinzel;font-size:21px;letter-spacing:.14em;color:var(--gold)}
+.res{list-style:none;padding:0;margin:14px 0;text-align:left}
+.res li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:9px 2px;border-bottom:1px solid rgba(240,205,120,.1)}
+.res small{grid-column:1/3;color:var(--soft);font-size:14px;font-style:italic}
+.res .s{font-family:Cinzel;font-size:14px;white-space:nowrap}
+.tabs{display:flex;justify-content:center;gap:4px;margin:4px 0 16px}
+.tabs button{padding:10px 18px;min-height:44px;font-family:Cinzel;letter-spacing:.12em;color:var(--soft);border-bottom:1px solid transparent}
+.tabs button[aria-pressed=true]{color:var(--gold2);border-color:var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;text-align:left}
+.it{border:1px solid rgba(240,205,120,.16);padding:12px;display:flex;flex-direction:column;gap:8px;background:rgba(0,0,0,.2)}
+.it.eq{border-color:var(--gold)}
+.it .sw{height:44px;border-radius:2px}
+.it b{font-family:Cinzel;font-size:14px;font-weight:600}
+.it button{min-height:40px;border:1px solid var(--line);font-family:Cinzel;font-size:12px;letter-spacing:.1em;color:var(--gold2)}
+.it button.eqd{background:rgba(240,205,120,.2)}.it button:disabled{opacity:.35;cursor:default}
+#lbar{width:min(300px,70%);height:1px;margin:24px auto 16px;background:rgba(240,205,120,.2)}
+#lbar span{display:block;height:100%;width:0;background:var(--gold2);box-shadow:0 0 8px var(--gold);transition:width 1.8s linear}
+#tip{font-style:italic;color:var(--ink);text-shadow:0 1px 6px #000}
+</style>
+<div class="scr on" id="home"><div class="mn" id="hm"></div></div>
+<div class="scr" id="load"><div class="mn"><h1 class="ttl" style="font-size:clamp(34px,7vw,64px)">Lorebound</h1><div id="lbar"><span id="lb"></span></div><p id="tip"></p></div></div>
+<div class="scr" id="end"><div class="mn card" id="em"></div></div>
+<div class="scr" id="shop"><div class="mn card" id="sm"></div></div>
+<div class="scr" id="stats"><div class="mn card" id="stm"></div></div>
+<div class="scr low" id="season"><div class="mn card" id="sem"></div></div>
+<div class="scr" id="grc" style="background:radial-gradient(ellipse at 50% 40%,rgba(12,10,5,.35),rgba(12,10,5,.85) 75%)"><div class="mn card" id="gm"></div></div>
+<div class="scr" id="opt" style="z-index:30;background:rgba(10,8,4,.82)"><div class="mn card" id="om"></div></div>
+<div class="scr" id="merch"><div class="mn card" id="mcm"></div></div>
+<div class="scr" id="chl"><div class="mn card" id="chm"></div></div>
+<div class="scr" id="finS" style="background:transparent;align-items:flex-end;padding-bottom:9vh"><div class="mn fin" id="fin" style="width:min(1000px,100%)"></div></div>
+<div class="scr" id="modal" style="z-index:11"><div class="mn card" id="mm"></div></div>
+
+<script>
+{
+const $=id=>document.getElementById(id),root=document.documentElement,body=document.body;
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const SYSRM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let OPT={master:.8,music:.7,sfx:.8,amb:.6,speed:'normal',motion:'full',haptics:true};try{Object.assign(OPT,JSON.parse(localStorage.getItem('lb-opts'))||{})}catch(e){}
+let RM=SYSRM||OPT.motion==='reduced';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get(k,d=null){try{const v=JSON.parse(localStorage.getItem(k));return v??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const T={
+ miss:{n:'Fallen',st:0,s:0,c:'#c0444b',t:'Your answer found no purchase. The blow lands on you.'},
+ wanderer:{n:'Wanderer',st:1,s:10,c:'#cfc8b8',t:'Every traveler on the road knows that one.'},
+ knight:{n:'Knight',st:2,s:30,c:'#dcc78f',t:'A clean hit. You know your way around.'},
+ champion:{n:'Champion',st:3,s:60,c:'#e8b955',t:'Uncommon. The beast staggers.'},
+ demigod:{n:'Demigod',st:4,s:85,c:'#ffd27a',t:'Deep lore. Few ever reach this.'},
+ lord:{n:'Lord',st:5,s:100,c:'#fff1c2',t:'A perfect answer. Nothing could withstand it.'}
+};
+const ORDER=['miss','wanderer','knight','champion','demigod','lord'];
+const K={s:'wanderer',h:'knight',g:'champion',k:'demigod',l:'lord'};
+const A=str=>str.split('|').map(x=>{const[t,w]=x.split(':');const al=w.split(',');return{tier:K[t],answer:al[0],al}});
+const BANK=[
+['Name an Elden Ring boss from the base game','bosses',A('s:Malenia,malenia blade of miquella|s:Starscourge Radahn,radahn|s:Margit,margit the fell omen|h:Godrick,godrick the grafted|h:Rennala,rennala queen of the full moon|h:Morgott,morgott the omen king|h:Mohg,mohg lord of blood|h:Radagon,radagon of the golden order|g:Maliketh,maliketh the black blade|g:Godfrey,hoarah loux,godfrey first elden lord|g:Elden Beast|g:Fire Giant|g:Rykard,rykard lord of blasphemy|g:Dragonlord Placidusax,placidusax|g:Godskin Duo|g:Mimic Tear|k:Astel,astel naturalborn of the void|k:Lichdragon Fortissax,fortissax|k:Loretta,royal knight loretta|k:Mohg the Omen|k:Commander Niall,niall|k:Red Wolf of Radagon|k:Leonine Misbegotten|k:Godskin Noble|l:Regal Ancestor Spirit|l:Valiant Gargoyles|l:Dragonkin Soldier of Nokstella,dragonkin soldier|l:Royal Revenant|l:Magma Wyrm Makar,makar|l:Elemer of the Briar,elemer')],
+['Name a boss from Shadow of the Erdtree','bosses',A('s:Messmer,messmer the impaler|s:Promised Consort Radahn,consort radahn|s:Bayle,bayle the dread|h:Rellana,rellana twin moon knight|h:Midra,midra lord of frenzied flame|h:Divine Beast Dancing Lion,dancing lion|h:Commander Gaius,gaius|h:Putrescent Knight|g:Metyr,metyr mother of fingers|g:Romina,romina saint of the bud|g:Scadutree Avatar|g:Golden Hippopotamus,hippo|g:Jori,jori elder inquisitor|g:Rakshasa|k:Death Knight|k:Rugalea,rugalea the great red bear|k:Ralva,ralva the great red bear|k:Black Knight Garrew,garrew|k:Demi-Human Swordmaster Onze,onze|k:Furnace Golem|k:Ancient Dragon Senessax,senessax|l:Dryleaf Dane,dane|l:Jagged Peak Drake|l:Lamenter|l:Count Ymir,ymir')],
+['Name a region or major area in the Lands Between','places',A('s:Limgrave|s:Liurnia,liurnia of the lakes|s:Caelid|s:Leyndell,royal capital,leyndell royal capital|h:Altus Plateau,altus|h:Mountaintops of the Giants,mountaintops|h:Stormveil Castle,stormveil|h:Raya Lucaria,academy of raya lucaria|h:Siofra River,siofra|h:Haligtree,miquellas haligtree|h:Volcano Manor|h:Roundtable Hold|g:Weeping Peninsula|g:Mt. Gelmir,mount gelmir,gelmir|g:Ainsel River,ainsel|g:Nokron,nokron eternal city|g:Consecrated Snowfield|g:Crumbling Farum Azula,farum azula|g:Elphael,elphael brace of the haligtree|g:Deeprooted Depths|g:Lake of Rot|k:Stormhill|k:Dragonbarrow|k:Mohgwyn Palace|k:Nokstella|k:Caria Manor|k:Castle Sol|k:Redmane Castle|k:Ashen Capital,leyndell ashen capital|k:Shaded Castle|k:Castle Morne|l:Moonlight Altar|l:Bellum Highway|l:Forbidden Lands|l:Hidden Path to the Haligtree|l:Stormfoot Catacombs|l:Fringefolk Hero\'s Grave,fringefolk')],
+['Name an area from the Land of Shadow','places',A('s:Gravesite Plain|s:Belurat,belurat tower settlement|s:Shadow Keep|h:Scadu Altus|h:Enir-Ilim,enir ilim|h:Cerulean Coast|h:Abyssal Woods|h:Rauh Ruins,ancient ruins of rauh|h:Jagged Peak|g:Castle Ensis|g:Charo\'s Hidden Grave,charos hidden grave|g:Stone Coffin Fissure|g:Hinterland|g:Midra\'s Manse,midras manse|g:Finger Ruins of Rhia|g:Church District|g:Specimen Storehouse|k:Scaduview|k:Bonny Village|k:Moorth Ruins|k:Ellac River|k:Fort of Reprimand|k:Cathedral of Manus Metyr|k:Recluses\' River|k:Darklight Catacombs|k:Fog Rift Catacombs|l:Belurat Gaol|l:Lamenter\'s Gaol|l:Bonny Gaol|l:Ruined Forge of Starfall Past|l:Taylew\'s Ruined Forge|l:Dragon\'s Pit')],
+['Name a weapon from Elden Ring','gear',A('s:Moonveil|s:Rivers of Blood|s:Blasphemous Blade|s:Dark Moon Greatsword|s:Uchigatana|h:Sword of Night and Flame,snf|h:Bloodhound\'s Fang,bloodhounds fang|h:Greatsword|h:Zweihander|h:Claymore|h:Starscourge Greatsword|g:Grafted Blade Greatsword|g:Ruins Greatsword|g:Godslayer\'s Greatsword|g:Marais Executioner\'s Sword|g:Hand of Malenia|g:Morgott\'s Cursed Sword|g:Eclipse Shotel|g:Mohgwyn\'s Sacred Spear|k:Golden Order Greatsword|k:Devourer\'s Scepter|k:Wing of Astel|k:Sword of Milos|k:Bolt of Gransax|k:Maliketh\'s Black Blade|k:Ordovis\'s Greatsword|k:Envoy\'s Greathorn|k:Winged Scythe|l:Cipher Pata|l:Clinging Bone|l:Ringed Finger|l:Hoslow\'s Petal Whip|l:Giant\'s Red Braid|l:Staff of the Avatar|l:Jar Cannon|l:Nox Flowing Sword')],
+['Name a weapon class','gear',A('s:Katana|s:Greatsword|s:Colossal Sword|h:Straight Sword|h:Curved Sword|h:Halberd|h:Dagger|h:Bow|h:Staff|h:Sacred Seal|h:Spear|h:Twinblade|g:Colossal Weapon|g:Reaper|g:Flail|g:Heavy Thrusting Sword|g:Thrusting Sword|g:Great Spear|g:Whip|g:Fist|g:Claw|g:Curved Greatsword|g:Great Hammer|g:Hammer|g:Axe|g:Greataxe|g:Crossbow|g:Greatbow|g:Light Bow|k:Ballista|k:Torch|k:Hand-to-Hand Arts,hand to hand|k:Perfume Bottle|k:Throwing Blade|k:Backhand Blade|k:Great Katana|k:Beast Claw|k:Light Greatsword')],
+['Name a starting class','lore',A('s:Vagabond|s:Samurai|s:Astrologer|s:Wretch|h:Confessor|h:Prisoner|h:Prophet|h:Warrior|g:Hero|g:Bandit')],
+['Name a demigod, god or Elden Lord','lore',A('s:Malenia|s:Radahn|s:Godrick|s:Marika,queen marika|h:Ranni,ranni the witch|h:Morgott|h:Miquella|h:Radagon|h:Mohg|g:Rykard|g:Messmer|g:Godwyn,godwyn the golden|g:Godfrey,hoarah loux|k:Placidusax,dragonlord placidusax|k:Elden Beast|k:Greater Will')],
+['Name an ending of Elden Ring','lore',A('s:Age of Stars,ranni ending|s:Lord of Frenzied Flame,frenzied flame,frenzy ending|s:Age of Fracture,default ending,normal ending,elden lord ending|h:Age of the Duskborn,duskborn|h:Age of Order,goldmask ending|g:Blessing of Despair,dung eater ending,despair')],
+['Name a spirit ash','gear',A('s:Mimic Tear,mimic tear ashes|s:Black Knife Tiche,tiche|s:Lone Wolf Ashes,wolves|s:Spirit Jellyfish,jellyfish|h:Lhutel the Headless,lhutel|h:Banished Knight Oleg,oleg|h:Ancient Dragon Knight Kristoff,kristoff|h:Latenna,latenna the albinauric|h:Dung Eater Puppet|h:Skeletal Militiamen|g:Nightmaiden & Swordstress Puppets,nightmaiden|g:Finger Maiden Therolina Puppet,therolina|g:Cleanrot Knight Finlay,finlay|g:Bloodhound Knight Floh,floh|g:Redmane Knights|g:Crystalian Ashes|g:Omenkiller Rollo,rollo|g:Kaiden Sellsword|g:Night\'s Cavalry|k:Demi-Human Ashes|k:Rotten Stray|k:Marionette Soldier|k:Mad Pumpkin Head|k:Bigmouth Imp|k:Nepheli Loux Puppet|k:Fanged Imp|k:Winged Misbegotten|l:Battlemage Hugues,hugues|l:Ancestral Follower Ashes|l:Greatshield Soldier Ashes|l:Nomad Ashes|l:Putrid Corpse Ashes|l:Stormhawk Deenh,deenh')],
+['Name an NPC you can meet','people',A('s:Melina|s:Ranni|s:Blaidd|s:Patches|h:Iron Fist Alexander,alexander,jar warrior|h:Sellen,sorceress sellen|h:Millicent|h:Fia|h:White Mask Varre,varre|h:Boc,boc the seamster|h:Hyetta|h:Gideon Ofnir,gideon|h:Nepheli,nepheli loux|g:Kenneth Haight,kenneth|g:Rogier,sorcerer rogier|g:D,hunter of the dead|g:Dung Eater|g:Rya|g:Tanith|g:Jerren|g:Irina|g:Edgar|g:Diallos|g:Gowry|g:Seluvis|g:Iji|g:Gurranq|g:Finger Reader Enia,enia|g:Smithing Master Hewg,hewg|g:Roderika|g:Merchant Kale,kale|k:Thops|k:Yura|k:Bernahl|k:Brother Corhyn,corhyn|k:Goldmask|k:Shabriri|k:Ensha|k:Pastor Miriel,miriel|k:Pidia|k:Gostoc|k:Lanya|l:Bloody Finger Nerijus,nerijus|l:Great Horned Tragoth,tragoth|l:Old Knight Istvan,istvan|l:Primeval Sorcerer Azur,azur|l:Lusat|l:Albus|h:Twin Maiden Husks')],
+['Name a sorcery or incantation','magic',A('s:Comet Azur|s:Rock Sling|s:Glintstone Pebble|s:Flame of the Fell God|s:Black Flame|h:Golden Vow|h:Bestial Sling|h:Rykard\'s Rancor|h:Stars of Ruin|h:Ancient Dragons\' Lightning Strike|h:Lightning Spear|h:Carian Slicer|h:Loretta\'s Greatbow|g:Dragonclaw|g:Swarm of Flies|g:Catch Flame|g:Night Comet|g:Ranni\'s Dark Moon|g:Rennala\'s Full Moon,rennalas full moon|g:Terra Magica|g:Founding Rain of Stars|g:Elden Stars|g:Blessing\'s Boon|g:Flame Sling|g:Heal|g:Barrier of Gold|k:Rotten Breath|k:Placidusax\'s Ruin|k:Pest Threads|k:Frenzied Burst|k:Inescapable Frenzy|k:Unendurable Frenzy|k:Gravity Well|k:Collapsing Stars|k:Ambush Shadow|k:Order Healing|l:Frozen Armament|l:Shattering Crystal|l:Ruinous Ghostflame|l:Fia\'s Mist|l:Aspects of the Crucible: Tail,crucible tail|l:Briars of Sin|l:Bloodboon|l:Discus of Light')],
+['Name a talisman','gear',A('s:Erdtree\'s Favor,erdtrees favor|s:Radagon\'s Soreseal,radagons soreseal|s:Green Turtle Talisman|h:Shard of Alexander|h:Godfrey Icon|h:Dragoncrest Greatshield Talisman|h:Rotten Winged Sword Insignia|h:Ritual Sword Talisman|h:Lord of Blood\'s Exultation|h:Claw Talisman|g:Marika\'s Soreseal|g:Millicent\'s Prosthesis|g:Assassin\'s Crimson Dagger|g:Crimson Amber Medallion|g:Cerulean Amber Medallion|g:Arsenal Charm|g:Great-Jar\'s Arsenal,great jars arsenal|g:Spear Talisman|g:Magic Scorpion Charm|g:Bull-Goat\'s Talisman,bull goats talisman|g:Old Lord\'s Talisman|k:Prince of Death\'s Pustule|k:Carian Filigreed Crest|k:Moon of Nokstella|k:Graven-Mass Talisman|k:Kindred of Rot\'s Exultation|k:Dagger Talisman|k:Taker\'s Cameo|k:Ancestral Spirit\'s Horn|k:Concealing Veil|k:Two Fingers Heirloom|k:Starscourge Heirloom|l:Blue Dancer Charm|l:Daedicar\'s Woe|l:Sacrificial Twig|l:Furled Finger\'s Trick-Mirror|l:Host\'s Trick-Mirror|l:Companion Jar|l:Perfumer\'s Talisman|l:Immunizing Horn Charm')],
+['Name an Ash of War','magic',A('s:Bloodhound\'s Step|s:Lion\'s Claw|s:Unsheathe|s:Flame of the Redmanes|h:Hoarfrost Stomp|h:Seppuku|h:Storm Stomp|h:Sacred Blade|h:Giant Hunt|h:Bloody Slash|h:Quickstep|h:Barricade Shield|h:Golden Vow|g:Lightning Slash|g:Spinning Slash|g:Raptor of the Mists|g:Determination|g:Royal Knight\'s Resolve|g:Storm Wall|g:Thunderbolt|g:Flaming Strike|g:Phantom Slash|g:Ground Slam|g:Carian Grandeur|g:Loretta\'s Slash|g:Wild Strikes|g:Repeating Thrust|k:Chilling Mist|k:Poison Moth Flight|k:Vacuum Slice|k:Beast\'s Roar|k:Gravitas|k:Waves of Darkness|k:White Shadow\'s Lure|k:Shared Order|k:Sacred Order|k:Black Flame Tornado|k:Prayerful Strike|k:Assassin\'s Gambit|k:Enchanted Shot|k:Eruption|k:Square Off|l:Lifesteal Fist|l:Kick|l:Endure|l:Ice Spear|l:Through and Through|l:Spinning Weapon|l:Holy Ground|l:Rain of Arrows|l:Sky Shot|l:Mighty Shot')],
+['Name a regular enemy or mini-boss type','bosses',A('s:Crucible Knight|s:Tree Sentinel|s:Night\'s Cavalry|s:Ulcerated Tree Spirit|h:Erdtree Avatar|h:Grafted Scion|h:Tibia Mariner|h:Bell Bearing Hunter|h:Black Knife Assassin|h:Godskin Apostle|h:Leonine Misbegotten|h:Runebear|g:Crystalian|g:Omenkiller|g:Fallingstar Beast|g:Ancestor Spirit|g:Mad Pumpkin Head|g:Wormface|g:Basilisk|g:Giant Crab|g:Kindred of Rot|g:Albinauric|g:Oracle Envoy|g:Gargoyle|g:Demi-Human|g:Misbegotten|g:Banished Knight|g:Cleanrot Knight|k:Sanguine Noble|k:Abductor Virgin|k:Battlemage|k:Fire Monk|k:Blackflame Monk|k:Man-Serpent,man serpent|k:Living Jar|k:Walking Mausoleum|k:Revenant|k:Vulgar Militiaman|k:Marionette Soldier|k:Silver Tear|l:Clayman|l:Glintstone Dragon|l:Ancestral Follower|l:Nox Swordstress|l:Nox Monk|l:Fingercreeper')],
+['Name an item or key item','gear',A('s:Flask of Crimson Tears,crimson flask,red flask|s:Rune Arc|s:Golden Seed|s:Smithing Stone|h:Sacred Tear|h:Larval Tear|h:Somber Smithing Stone|h:Stonesword Key|h:Spectral Steed Whistle|h:Flask of Cerulean Tears,blue flask|g:Memory Stone|g:Glovewort|g:Ghost Glovewort|g:Rowa Raisin|g:Boiled Crab|g:Starlight Shards|g:Furlcalling Finger Remedy|g:Tarnished\'s Furled Finger|g:Flask of Wondrous Physick,wondrous physick|g:Crystal Tear|k:Lord\'s Rune|k:Golden Rune|k:Bewitching Branch|k:Pickled Turtle Neck|k:Dragon Heart|k:Deathroot|k:Margit\'s Shackle|k:Mohg\'s Shackle|k:Pureblood Knight\'s Medal|k:Dectus Medallion|k:Haligtree Secret Medallion|k:Imbued Sword Key|k:Drawing-Room Key|l:Celestial Dew|l:Prattling Pate|l:Miquella\'s Needle|l:Cracked Pot|l:Ritual Pot|l:Shabriri Grape')],
+['Name an armor set','gear',A('s:Raging Wolf Set|s:Malenia\'s Set|s:Bull-Goat Set,bull goat set|s:Radahn\'s Set|h:Banished Knight Set|h:Carian Knight Set|h:Black Knife Set|h:Haligtree Knight Set|h:Crucible Axe Set|h:Veteran\'s Set|h:Blaidd\'s Set|h:Night\'s Cavalry Set|g:Fire Prelate Set|g:Lionel\'s Set|g:Vagabond Knight Set|g:Godskin Noble Set|g:Mausoleum Knight Set|g:Royal Remains Set|g:Gelmir Knight Set|g:Drake Knight Set|g:Fingerprint Set|g:Snow Witch Set|g:Alberich\'s Set|g:Cleanrot Set|g:Beast Champion Set|k:Fia\'s Set|k:Rotten Duelist Set|k:Elden Lord Set|k:Leyndell Knight Set|k:Omenkiller Set|k:Briar Set|k:Exile Set|k:Tree Sentinel Set|k:Old Aristocrat Set|k:Spellblade Set|k:Prisoner Set|k:Twinned Set|k:Deathbed Smalls|l:Grass Hair Ornament|l:Pumpkin Helm|l:Imp Head|l:Ragged Set|l:Fur Set|l:Shaman Set|l:Perfumer Set|l:Page Set|l:Traveling Maiden Set|l:Fell Omen Cloak')],
+['Name a dragon you can fight','bosses',A('s:Flying Dragon Agheel,agheel|s:Dragonlord Placidusax,placidusax|s:Bayle,bayle the dread|s:Lichdragon Fortissax,fortissax|h:Glintstone Dragon Smarag,smarag|h:Elder Dragon Greyoll,greyoll|h:Ancient Dragon Lansseax,lansseax|g:Glintstone Dragon Adula,adula|g:Decaying Ekzykes,ekzykes|g:Borealis the Freezing Fog,borealis|g:Great Wyrm Theodorix,theodorix|g:Flying Dragon Greyll,greyll|k:Ancient Dragon Senessax,senessax|k:Ancient Dragon-Man,dragon man|k:Ghostflame Dragon|k:Jagged Peak Drake|l:Magma Wyrm Makar,makar')],
+['Name a FromSoftware game (not Elden Ring)','lore',A('s:Dark Souls|s:Bloodborne|s:Sekiro,sekiro shadows die twice|s:Dark Souls III,dark souls 3,ds3|h:Dark Souls II,dark souls 2,ds2|h:Demon\'s Souls,demons souls|h:Armored Core VI,armored core 6,ac6|g:Elden Ring Nightreign,nightreign|g:Armored Core|g:King\'s Field,kings field|g:Déraciné,deracine|k:Tenchu|k:Otogi|k:Shadow Tower|k:Echo Night|k:Kuon|k:Lost Kingdoms|k:Evergrace|k:Ninja Blade|k:Enchanted Arms|k:Chromehounds|k:Metal Wolf Chaos|l:Eternal Ring|l:Murakumo|l:Frame Gride|l:Another Century\'s Episode|l:Spriggan')],
+['Name a Nightfarer from Nightreign','people',A('s:Wylder|s:Duchess|s:Recluse|h:Ironeye|h:Guardian|h:Raider|h:Executor|h:Revenant|g:Scholar|g:Undertaker')]
+];
+const ALLIES=[
+ {id:'sch',n:'The Old Scholar',r:'Keeper of histories and lineages',c:'#e8d39a',k:['lore','people'],hi:'I have read of this, long ago.',lo:'My books are silent here. Perhaps…'},
+ {id:'kn',n:'Hollow Knight-Errant',r:'Has crossed blades with every beast',c:'#d9c2a0',k:['bosses'],hi:'I remember that one. It nearly ended me.',lo:'I fought, but not this. A guess:'},
+ {id:'map',n:'The Cartographer',r:'Has walked every road and ruin',c:'#9fd2c1',k:['places'],hi:'I drew this place with my own hand.',lo:'Not on any map of mine. Maybe…'},
+ {id:'sm',n:'Ashen Smith',r:'Forges and trades in arms',c:'#ff9a5a',k:['gear'],hi:'I have held it on my anvil.',lo:'Not my craft. Try this:'},
+ {id:'st',n:'Star-Reader',r:'Speaks with sorceries and prayers',c:'#a9b8ff',k:['magic'],hi:'The stars whisper it plainly.',lo:'The sky is clouded. Faintly:'}
+];
+const norm=v=>String(v).normalize('NFKD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/&/g,'and').replace(/^the /,'').replace(/[^a-z0-9]/g,'');
+const STOP=new Set(['the','of','and','a','an','set','ashes','puppet','talisman','s','lord','great','sword','knight','dragon']);
+const words=s=>String(s).toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g,'').replace(/'/g,'').split(/[^a-z0-9]+/).filter(w=>w&&!STOP.has(w));
+const lev=(a,b)=>{const d=[];for(let i=0;i<=a.length;i++){d[i]=[i];for(let j=1;j<=b.length;j++)d[i][j]=i?Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1),i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1]?d[i-2][j-2]+1:99):j}return d[a.length][b.length]};
+function match(input,ans){
+ const k=norm(input);if(!k)return{};
+ const sing=x=>x.replace(/(es|s)$/,'');
+ const raw=x=>String(x).toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/'/g,'').split(/[^a-z0-9]+/).filter(w=>w.length>=3&&!['the','and'].includes(w));const rw=raw(input);
+ const ents=ans.flatMap(a=>a.al.map(w=>({a,k:norm(w),w:words(w),r:raw(w)})));
+ const ex=ents.find(e=>e.k===k);if(ex)return{a:ex.a};
+ const pick=list=>{const u=[...new Set(list.map(e=>e.a))];return u.length===1?{a:u[0]}:u.length>1?{amb:u.slice(0,3)}:null};
+ // plurals, apostrophes and word order
+ const ks=sing(k),iws=rw.map(sing).sort().join('');
+ {const r=pick(ents.filter(e=>sing(e.k)===ks||(iws.length>=4&&e.r.map(sing).sort().join('')===iws)));if(r&&r.a)return r}
+ // typos: allow about one slip per four letters
+ if(!/\d/.test(k)&&k.length>=4){const lim=Math.min(k.length>=12?4:3,Math.max(1,Math.floor(k.length*.28)));
+  const c=ents.map(e=>({...e,d:lev(k,e.k)})).filter(e=>e.d<=lim).sort((x,y)=>x.d-y.d);
+  if(c.length){const r=pick(c.filter(e=>e.d===c[0].d));if(r&&r.a)return r}}
+ // start of a name ("starscourge" or "dragonlord placid")
+ if(k.length>=5){const r=pick(ents.filter(e=>e.k.startsWith(k)&&k.length>e.k.length*.54));if(r&&r.a)return r}
+ if(k.length>=5){const r=pick(ents.filter(e=>e.k.length>=4&&((e.k.includes(k)&&k.length>=e.k.length*.6)||(k.includes(e.k)&&e.k.length>=k.length*.6))));if(r)return r}
+ // word by word, each word allowed a small typo
+ const iw=words(input).filter(w=>w.length>=3);
+ const near=(w,aw)=>w===aw||sing(w)===sing(aw)||(w.length>=5&&aw.length>=5&&lev(w,aw)<=(aw.length>=8?2:1));
+ if(iw.length){const full=ents.filter(e=>e.w.length&&iw.every(w=>e.w.some(aw=>near(w,aw)))&&rw.every(w=>raw(e.a.al.join(' ')).some(aw=>near(w,aw))));const r=pick(full);if(r&&r.a)return r;
+  if(iw.length===1&&iw[0].length>=5){const r2=pick(ents.filter(e=>e.w.some(aw=>aw.length>=5&&near(iw[0],aw))));if(r2)return r2}}
+ return{};
+}
+const today=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Dubai'}).format(new Date());
+const dayNo=()=>Math.floor((Date.parse(today()+'T00:00:00Z')-Date.parse('2026-12-13T00:00:00Z'))/864e5)+1;
+function rng(seed){let s=seed>>>0;return()=>{s=(s+0x6D2B79F5)>>>0;let t=s;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296}}
+const shuf=(n,r)=>{const ix=[...Array(n).keys()];for(let i=n-1;i>0;i--){const j=Math.floor(r()*(i+1));[ix[i],ix[j]]=[ix[j],ix[i]]}return ix};
+const dia=n=>'◆'.repeat(n)+'<span style="opacity:.25">'+'◆'.repeat(5-n)+'</span>';
+
+
+const LORE0=["Malenia, Blade of Miquella, is Miquella's twin and the boss many players call the hardest in the base game.","You reach the Land of Shadow by touching the withered arm held in Mohg's palace.","The capital, Leyndell, sits at the foot of the Erdtree itself.","Marika hid the Land of Shadow away, and the Shadow Keep watches over its plains.","Moonveil's skill, Transient Moonlight, draws a wave of glintstone straight from the sheath.","Colossal swords need heavy Strength, but they can stagger almost anything.","The Wretch starts at level 1 with only a club and a loincloth.","Marika and Radagon are revealed to be one and the same.","Ranni's Age of Stars ends with her taking the Lands Between beyond the reach of the Greater Will.","Spirit ashes are called with the Spirit Calling Bell, a gift from Renna, who is Ranni in disguise.","Patches has turned up in nearly every souls game, usually trying to trick you.","Comet Azur is found with Primeval Sorcerer Azur, sitting still on the slopes of Mt. Gelmir.","Radagon's Soreseal raises four stats but makes you take more damage.","Ashes of War can be swapped onto most weapons at any Site of Grace.","The Tree Sentinel on horseback is the first wall most new players hit.","Golden Seeds add flask charges, while Sacred Tears make each sip stronger.","The Bull-Goat set has some of the highest poise of any armour.","Placidusax was an Elden Lord before Godfrey, waiting in a storm at the edge of time.","Demon's Souls (2009) started the formula that Elden Ring grew from.","Nightreign (2025) is a co-op spin-off where three players survive three days."];
+BANK.forEach((b,i)=>b[3]=LORE0[i]);
+BANK.push(
+['Name a weapon added in Shadow of the Erdtree','gear',A("s:Milady|s:Rellana's Twin Blades,rellanas twin blades|s:Sword of Night|s:Dragon-Hunter's Great Katana,dragon hunters great katana|h:Euporia|h:Spear of the Impaler|h:Greatsword of Damnation|h:Backhand Blade|h:Star-Lined Sword|h:Anvil Hammer|h:Bloodfiend's Fork|h:Leda's Sword|h:Greatsword of Radahn|g:Moonrithyll's Knight Sword|g:Ancient Meteoric Ore Greatsword|g:Velvet Sword of St. Trina|g:Putrescence Cleaver|g:Poleblade of the Bud|g:Black Steel Twinblade|g:Carian Sorcery Sword|g:Smithscript Dagger|g:Freyja's Greatsword|g:Rabbath's Cannon|g:Igon's Greatbow|k:Obsidian Lamina|k:Shadow Sunflower Blossom|k:Death Knight's Twin Axes|k:Red Bear's Claw|k:Golem Fist|k:Thiollier's Hidden Needle|k:Spirit Glaive|k:Curseblade's Cirque|k:Sword Lance|k:Messmer Soldier's Spear|k:Main-gauche,main gauche|k:Lizard Greatsword|l:Dryleaf Arts|l:Dane's Footwork|l:Gazing Finger|l:Devonia's Hammer"),'The DLC added whole new weapon classes, including backhand blades, light greatswords and beast claws.'],
+['Name a legacy dungeon','places',A("s:Stormveil Castle,stormveil|s:Leyndell Royal Capital,leyndell|s:Raya Lucaria Academy,raya lucaria|h:Volcano Manor|h:Crumbling Farum Azula,farum azula|h:Miquella's Haligtree,haligtree|h:Shadow Keep|h:Belurat Tower Settlement,belurat|g:Elphael Brace of the Haligtree,elphael|g:Enir-Ilim,enir ilim|g:Castle Ensis|g:Midra's Manse|k:Leyndell Ashen Capital,ashen capital"),'Legacy dungeons are the huge hand-built castles and cities, each ending in a major boss.'],
+['Name a Great Rune','lore',A("s:Godrick's Great Rune,godricks great rune,godrick|s:Radahn's Great Rune,radahns great rune,radahn|s:Malenia's Great Rune,malenias great rune,malenia|h:Morgott's Great Rune,morgotts great rune,morgott|h:Rykard's Great Rune,rykards great rune,rykard|h:Mohg's Great Rune,mohgs great rune,mohg|g:Great Rune of the Unborn,unborn,rennala")," Great Runes are shards of the shattered Elden Ring, carried by the demigods.".trim()],
+['Name a Remembrance','gear',A("s:Remembrance of the Grafted,grafted|s:Remembrance of the Starscourge,starscourge|s:Remembrance of the Rot Goddess,rot goddess|h:Remembrance of the Full Moon Queen,full moon queen|h:Remembrance of the Omen King,omen king|h:Remembrance of the Blood Lord,blood lord|h:Remembrance of the Blasphemous,blasphemous|h:Remembrance of the Black Blade,black blade|h:Remembrance of Hoarah Loux,hoarah loux|h:Elden Remembrance|g:Remembrance of the Fire Giant,fire giant|g:Remembrance of the Naturalborn,naturalborn|g:Remembrance of the Lichdragon,lichdragon|g:Remembrance of the Dragonlord,dragonlord|g:Remembrance of the Regal Ancestor,regal ancestor|g:Remembrance of the Impaler,impaler|g:Remembrance of the Dancing Lion,dancing lion|g:Remembrance of the Twin Moon Knight,twin moon knight|g:Remembrance of a God and a Lord,god and a lord|k:Remembrance of the Wild Boar Rider,wild boar rider|k:Remembrance of the Saint of the Bud,saint of the bud|k:Remembrance of the Mother of Fingers,mother of fingers|k:Remembrance of Putrescence,putrescence|k:Remembrance of the Lord of Frenzied Flame,lord of frenzied flame"),'Remembrances can be traded at Roundtable Hold for a boss weapon or spell.'],
+['Name a status effect','lore',A("s:Bleed,hemorrhage,blood loss|s:Poison|s:Scarlet Rot,rot|s:Frostbite,frost|h:Madness|h:Sleep|h:Death Blight,deathblight,instant death"),'Scarlet Rot drains health far faster than poison, and comes from an outer god.'],
+['Name a damage type','lore',A("s:Fire|s:Magic|s:Holy|s:Lightning|h:Physical|h:Strike|h:Slash|h:Pierce|g:Standard"),'Physical damage is split into standard, strike, slash and pierce.'],
+['Name a stat you level up','lore',A("s:Vigor|s:Strength|s:Dexterity|s:Intelligence|s:Faith|h:Mind|h:Endurance|h:Arcane"),'Arcane raises item discovery and powers bleed weapons and dragon incantations.'],
+['Name an Outer God or one of its servants','lore',A("s:Greater Will|h:Frenzied Flame|h:Formless Mother|h:Two Fingers|h:God of Rot,outer god of rot,rot god|g:Fell God|g:Three Fingers|g:Elden Beast"),'The Elden Beast was sent by the Greater Will and became the Elden Ring.'],
+['Name a faction or order','people',A("s:Golden Order|s:Carian Royal Family,carians|s:Volcano Manor|h:Black Knives|h:Albinaurics|h:Misbegotten|h:Crucible Knights|h:Godskins|h:Omen|g:Night's Cavalry|g:Haligtree Knights|g:Cleanrot Knights|g:Redmanes|g:Bloody Fingers|g:Recusants|g:Fire Monks|g:Raya Lucaria Academy|k:Fingermaidens|k:Oracle Envoys|k:Nox"),'The Black Knives were Numen women who stole part of Destined Death.'],
+['Name an NPC from Shadow of the Erdtree','people',A("s:Needle Knight Leda,leda|s:Sir Ansbach,ansbach|s:Hornsent|h:Thiollier|h:Redmane Freyja,freyja|h:Moore|h:Igon|h:Dryleaf Dane,dane|g:Count Ymir,ymir|g:Jolan|g:Hornsent Grandam,grandam"),'Leda leads a band of followers searching the Land of Shadow for Miquella.'],
+['Name a type of small dungeon','places',A("s:Catacombs|s:Cave|s:Evergaol|h:Hero's Grave,heros grave|h:Tunnel|h:Divine Tower|h:Ruins|g:Gaol|g:Ruined Forge,forge"),'Evergaols are sealed prisons where a single foe has been locked away.'],
+['Name an Evergaol','places',A("s:Stormhill Evergaol|h:Cuckoo's Evergaol|h:Royal Grave Evergaol|g:Ringleader's Evergaol|g:Forlorn Hound Evergaol|g:Malefactor's Evergaol|g:Golden Lineage Evergaol|g:Weeping Evergaol|k:Lord Contender's Evergaol"),'Each Evergaol holds one prisoner, from a Crucible Knight to Alecto, Black Knife Ringleader.'],
+['Name a Divine Tower','places',A("s:Divine Tower of Limgrave|s:Divine Tower of Liurnia|s:Divine Tower of Caelid|h:Divine Tower of West Altus|h:Divine Tower of East Altus|g:Isolated Divine Tower"),'Divine Towers are where Great Runes are restored to their full power.'],
+['Name a crafting material','gear',A("s:Rowa Fruit,rowa|s:Smoldering Butterfly|s:Thin Beast Bones|s:Mushroom|h:Golden Rowa|h:Hefty Beast Bone|h:Flight Pinion|h:Arteria Leaf|h:Erdleaf Flower|h:Altus Bloom|h:Root Resin|h:Sliver of Meat|h:Rimed Rowa|h:Cave Moss|g:Budding Cave Moss|g:Crystal Cave Moss|g:Gold Firefly|g:Silver Firefly|g:Trina's Lily|g:Miquella's Lily|g:Bloodrose|g:Grave Violet|g:Fulgurbloom|g:Golden Sunflower|g:Herba|g:Old Fang|g:Formic Rock|g:Gravel Stone|k:Nascent Butterfly|k:Aeonian Butterfly|k:Living Jar Shard|k:Eye of Yelough|k:Turtle Neck Meat|k:Great Dragonfly Head|k:Silver Tear Husk|k:Lump of Flesh|k:Sanctuary Stone|k:Rimed Crystal Bud|k:Faded Erdleaf Flower"),'Crafting needs a Crafting Kit, which Kale sells at the Church of Elleh.'],
+['Name a shield','gear',A("s:Brass Shield|s:Fingerprint Stone Shield|s:Carian Knight's Shield|s:Buckler|h:Dragon Towershield|h:Jellyfish Shield|h:Red Thorn Roundshield|h:Blue Crest Heater Shield|h:Golden Greatshield|h:Crucible Hornshield|h:Beastman's Jar-Shield|h:Visage Shield|g:Rift Shield|g:Coil Shield|g:Spiralhorn Shield|g:Shield of the Guilty|g:Ant's Skull Plate|g:Erdtree Greatshield|g:Lordsworn's Shield|g:Banished Knight's Shield|g:Heater Shield|g:Icon Shield|g:Twinbird Kite Shield|g:Wooden Greatshield|g:Eclipse Crest Greatshield|g:Manor Towershield|g:Cuckoo Greatshield|k:One-Eyed Shield|k:Marred Wooden Shield|k:Ice Crest Shield|k:Pillory Shield|k:Gilded Iron Shield|k:Black Leather Shield|k:Great Turtle Shell|k:Inverted Hawk Heater Shield|k:Smoldering Shield|k:Candletree Wooden Shield|k:Distinguished Greatshield|k:Crossed-Tree Towershield|k:Haligtree Crest Greatshield|k:Golden Beast Crest Shield|k:Dragonclaw Shield"),'The Fingerprint Stone Shield is so heavy most players need a Strength build to use it.'],
+['Name a staff or sacred seal','magic',A("s:Meteorite Staff|s:Carian Regal Scepter|s:Golden Order Seal|s:Finger Seal|h:Lusat's Glintstone Staff|h:Azur's Glintstone Staff|h:Erdtree Seal|h:Clawmark Seal|h:Frenzied Flame Seal|h:Dragon Communion Seal|h:Prince of Death's Staff|h:Staff of Loss|h:Academy Glintstone Staff|g:Albinauric Staff|g:Crystal Staff|g:Rotten Crystal Staff|g:Gelmir Glintstone Staff|g:Carian Glintblade Staff|g:Carian Glintstone Staff|g:Demi-Human Queen's Staff|g:Digger's Staff|g:Astrologer's Staff|g:Glintstone Staff|g:Godslayer's Seal|g:Gravel Stone Seal|g:Giant's Seal|k:Staff of the Guilty"),'The Meteorite Staff sits in a dead body in Caelid and is a favourite early pick for gravity sorcery.'],
+['Name a Crystal Tear for the flask','magic',A("s:Opaline Hardtear|s:Crimsonspill Crystal Tear|s:Greenspill Crystal Tear|h:Thorny Cracked Tear|h:Spiked Cracked Tear|h:Opaline Bubbletear|h:Crimson Crystal Tear|h:Cerulean Hidden Tear|h:Strength-knot Crystal Tear|h:Dexterity-knot Crystal Tear|h:Intelligence-knot Crystal Tear|h:Faith-knot Crystal Tear|h:Flame-Shrouding Cracked Tear|h:Holy-Shrouding Cracked Tear|g:Windy Crystal Tear|g:Ruptured Crystal Tear|g:Speckled Hardtear|g:Cerulean Crystal Tear|g:Crimsonburst Crystal Tear|g:Greenburst Crystal Tear|g:Magic-Shrouding Cracked Tear|g:Lightning-Shrouding Cracked Tear|g:Leaden Hardtear|g:Twiggy Cracked Tear|g:Purifying Crystal Tear|g:Stonebarb Cracked Tear|k:Winged Crystal Tear|k:Crimsonwhorl Bubbletear"),'Crystal Tears are mixed into the Flask of Wondrous Physick, two at a time.'],
+['Name a Nightlord from Nightreign','bosses',A("s:Gladius,tricephalous,tricephalous gladius|h:Adel,gaping jaw,gaping jaw adel|h:Maris,augur maris|h:Libra,equilibrious beast libra|h:Gnoster,sentient pest gnoster|g:Fulghor,darkdrift knight fulghor|g:Caligo,fissure in the fog caligo|g:Heolstor,night aspect,the night aspect"),'Each Nightreign expedition ends on the third night against one Nightlord.'],
+['Name a school of sorcery','magic',A("s:Glintstone|s:Carian|h:Gravity|h:Crystalian|h:Night|h:Death|g:Primeval|g:Thorn|g:Magma|g:Cold|g:Full Moon|g:Stars"),'Night sorceries are hard for enemies to see coming.'],
+['Name a school of incantation','magic',A("s:Golden Order|s:Dragon Communion|s:Frenzied Flame|h:Giants' Flame,fire giant,giants flame|h:Godskin,black flame|h:Bloodflame,blood|h:Erdtree|h:Two Fingers|h:Fire Monk|h:Servants of Rot,rot|g:Dragon Cult|g:Bestial"),'Dragon Communion incantations are traded for Dragon Hearts at special altars.'],
+['Name a catacomb','places',A("s:Stormfoot Catacombs|s:Murkwater Catacombs|h:Deathtouched Catacombs|h:Black Knife Catacombs|h:Road's End Catacombs|h:Cliffbottom Catacombs|h:Impaler's Catacombs|h:Wyndham Catacombs|g:Minor Erdtree Catacombs|g:Caelid Catacombs|g:War-Dead Catacombs|g:Unsightly Catacombs|k:Consecrated Snowfield Catacombs|k:Giants' Mountaintop Catacombs|k:Darklight Catacombs|k:Fog Rift Catacombs|k:Scorpion River Catacombs"),'Most catacombs end with a boss and a lever that turns off the trap mechanisms.'],
+['Name a weapon affinity','gear',A("s:Heavy|s:Keen|s:Quality|s:Blood|h:Fire|h:Flame Art|h:Lightning|h:Sacred|h:Magic|h:Cold|h:Poison|h:Occult|g:Standard"),'Affinities come from Whetblades found around the world, which unlock new Ash of War types.']
+);
+
+BANK.push(
+['Name a Shardbearer','lore',A("s:Godrick,godrick the grafted|s:Starscourge Radahn,radahn|s:Malenia,malenia blade of miquella|h:Rennala,rennala queen of the full moon|h:Morgott,morgott the omen king|h:Rykard,rykard lord of blasphemy|h:Mohg,mohg lord of blood"),'Shardbearers are the demigods who each hold a piece of the shattered Elden Ring.'],
+['Name someone you meet at Roundtable Hold','people',A("s:Gideon Ofnir,gideon|s:Fia,fia deathbed companion|s:Twin Maiden Husks|h:Smithing Master Hewg,hewg|h:Finger Reader Enia,enia|h:Sorcerer Rogier,rogier|h:D,hunter of the dead|h:Nepheli Loux,nepheli|g:Brother Corhyn,corhyn|g:Diallos|g:Dung Eater|k:Ensha"),'Roundtable Hold sits outside the normal map, a gathering place for Tarnished.'],
+['Name a healing incantation','magic',A("s:Heal|h:Great Heal|h:Erdtree Heal|h:Lord's Heal|g:Blessing's Boon|g:Blessing of the Erdtree|g:Order Healing"),"Erdtree Heal is the strongest healing prayer in the base game."],
+['Name a spell that buffs you','magic',A("s:Golden Vow|s:Flame Grant Me Strength,flame grant me strength,fgms|h:Bloodflame Blade|h:Terra Magica|h:Black Flame's Protection|h:Barrier of Gold|h:Electrify Armament|g:Protection of the Erdtree|g:Bestial Vitality|g:Flame Fortification|g:Magic Fortification|g:Lightning Fortification|g:Divine Fortification|g:Lord's Divine Fortification"),'Stacking Golden Vow with Flame, Grant Me Strength is a classic damage combo.'],
+['Name a sorcery (not an incantation)','magic',A("s:Glintstone Pebble|s:Comet Azur|s:Carian Slicer|s:Rock Sling|h:Great Glintstone Shard|h:Glintstone Comet|h:Carian Greatsword|h:Adula's Moonblade|h:Loretta's Greatbow|h:Stars of Ruin|h:Night Comet|g:Glintblade Phalanx|g:Carian Piercer|g:Swift Glintstone Shard|g:Glintstone Arc|g:Shard Spiral|g:Crystal Barrage|g:Crystal Burst|g:Comet|g:Star Shower|g:Meteorite|g:Meteorite of Astel|g:Magic Downpour|g:Magic Glintblade|g:Gavel of Haima|g:Collapsing Stars|k:Glintstone Cometshard|k:Glintstone Stars|k:Thops's Barrier|k:Rennala's Full Moon|k:Unseen Blade|k:Unseen Form|k:Ambush Shadow|k:Oracle Bubbles|k:Great Oracular Bubble|k:Cannon of Haima|k:Carian Retaliation|k:Carian Phalanx|k:Greatblade Phalanx|k:Scholar's Armament|k:Scholar's Shield|k:Lucidity|k:Frozen Armament|k:Ancient Death Rancor|k:Explosive Ghostflame|l:Freezing Mist|l:Zamor Ice Storm|l:Crystal Release|l:Shatter Earth|l:Rock Blaster|l:Gravity Well"),'Sorceries scale with Intelligence and are cast with a staff.'],
+['Name an incantation (not a sorcery)','magic',A("s:Black Flame|s:Flame Sling|s:Ancient Dragons' Lightning Strike|h:Dragonclaw|h:Dragonfire|h:Rotten Breath|h:Swarm of Flies|h:Bloodflame Talons|h:Catch Flame|h:Lightning Spear|h:Fire's Deadly Sin|h:Black Flame Ritual|g:Elden Stars|g:Litany of Proper Death|g:Frozen Lightning Spear|g:Dragonice|g:Glintstone Breath|g:Magma Breath|g:Agheel's Flame|g:Flame of the Fell God|g:Giantsflame Take Thee|g:Whirl O Flame|g:Burn O Flame|g:Noble Presence|g:Bloodboon|g:Pest Threads|g:Poison Mist|g:Scarlet Aeonia|g:Frenzied Burst|g:Howl of Shabriri|g:Triple Rings of Light|g:Radagon's Rings of Light|g:Wrath of Gold|g:Law of Regression|g:Law of Causality|g:Immutable Shield|g:Order's Blade|g:Discus of Light|k:Unendurable Frenzy|k:Inescapable Frenzy|k:Poison Armament|k:Smarag's Glintstone Breath|k:Ekzykes's Decay|k:Borealis's Mist|k:Greyoll's Roar"),'Incantations scale with Faith and are cast with a sacred seal.'],
+['Name a colossal sword','gear',A("s:Greatsword|s:Ruins Greatsword|s:Zweihander|h:Starscourge Greatsword|h:Royal Greatsword|h:Grafted Blade Greatsword|h:Godslayer's Greatsword|h:Maliketh's Black Blade|g:Troll Knight's Sword|g:Troll's Golden Sword|g:Watchdog's Greatsword|g:Greatsword of Damnation|g:Greatsword of Radahn|k:Moonrithyll's Knight Sword|k:Ancient Meteoric Ore Greatsword"),'Colossal swords need a lot of Strength but hit like a falling tower.'],
+['Name a katana','gear',A("s:Uchigatana|s:Moonveil|s:Rivers of Blood|h:Nagakiba|h:Hand of Malenia|h:Sword of Night|g:Meteoric Ore Blade|g:Dragonscale Blade|g:Serpentbone Blade|g:Star-Lined Sword,star lined sword"),'The Uchigatana is the Samurai class starting weapon.'],
+['Name a whip','gear',A("s:Whip|s:Urumi|h:Thorned Whip|h:Hoslow's Petal Whip|h:Magma Whip Candlestick|g:Giant's Red Braid|g:Tooth Whip"),'Whips have long reach and are surprisingly hard to dodge.'],
+['Name a bow or crossbow','gear',A("s:Longbow|s:Shortbow|s:Black Bow|s:Greatbow|h:Erdtree Bow|h:Serpent Bow|h:Lion Greatbow|h:Light Crossbow|h:Heavy Crossbow|h:Hand Ballista|h:Pulley Bow|h:Horn Bow|h:Golem Greatbow|g:Albinauric Bow|g:Composite Bow|g:Misbegotten Shortbow|g:Red Branch Shortbow|g:Harp Bow|g:Erdtree Greatbow|g:Arbalest|g:Soldier's Crossbow|g:Pulley Crossbow|g:Full Moon Crossbow|g:Crepus's Black-Key Crossbow,crepus crossbow|k:Jar Cannon"),'Rain of Arrows is an Ash of War that sends a volley into the sky.'],
+['Name a straight sword','gear',A("s:Longsword|s:Broadsword|s:Lordsworn's Straight Sword|s:Short Sword|h:Sword of Night and Flame|h:Carian Knight's Sword|h:Golden Epitaph|h:Coded Sword|h:Crystal Sword|h:Miquellan Knight's Sword|h:Lazuli Glintstone Sword|g:Ornamental Straight Sword|g:Rotten Crystal Sword|g:Sword of St. Trina|g:Noble's Slender Sword|g:Regalia of Eochaid|g:Cane Sword|g:Weathered Straight Sword|g:Warhawk's Talon"),'Sword of Night and Flame scales with both Intelligence and Faith.'],
+['Name a spear or halberd','gear',A("s:Spear|s:Halberd|s:Lance|h:Commander's Standard|h:Golden Halberd|h:Guardian's Swordspear|h:Cross-Naginata,cross naginata|h:Lucerne|h:Nightrider Glaive|h:Partisan|h:Pike|h:Glaive|g:Death Ritual Spear|g:Gargoyle's Halberd|g:Banished Knight's Halberd|g:Dragon Halberd|g:Loretta's War Sickle|g:Ripple Crescent Halberd|g:Mohgwyn's Sacred Spear|g:Bolt of Gransax|g:Treespear|g:Inquisitor's Girandole|g:Crystal Spear|g:Rotten Crystal Spear|g:Cleanrot Spear|g:Torchpole|g:Iron Spear|g:Spiked Spear|g:Short Spear|g:Clayman's Harpoon"),'Spears can attack from behind a raised shield.'],
+['Name a boss in Limgrave','bosses',A("s:Margit,margit the fell omen|s:Tree Sentinel|s:Godrick,godrick the grafted|s:Flying Dragon Agheel,agheel|h:Grafted Scion|h:Soldier of Godrick|h:Bloodhound Knight Darriwil,darriwil|h:Mad Pumpkin Head|h:Patches|h:Night's Cavalry|h:Crucible Knight|h:Tibia Mariner|h:Deathbird|g:Beastman of Farum Azula|g:Demi-Human Chiefs|g:Erdtree Burial Watchdog|g:Black Knife Assassin|g:Guardian Golem|g:Stonedigger Troll|k:Bell Bearing Hunter"),'Margit guards the gate of Stormveil and is the first big wall for most players.'],
+['Name a boss in Liurnia','bosses',A("s:Rennala,rennala queen of the full moon|s:Red Wolf of Radagon|s:Royal Knight Loretta,loretta|h:Glintstone Dragon Smarag,smarag|h:Bols Carian Knight,bols|h:Alecto Black Knife Ringleader,alecto|h:Royal Revenant|g:Adan Thief of Fire,adan|g:Spirit-Caller Snail|g:Omenkiller|g:Onyx Lord|g:Glintstone Dragon Adula,adula|g:Death Rite Bird|g:Crystalian|k:Cemetery Shade|k:Erdtree Avatar|k:Bloodhound Knight"),'Rennala, Queen of the Full Moon, waits at the top of the Academy of Raya Lucaria.'],
+['Name a merchant','people',A("s:Merchant Kale,kale|s:Twin Maiden Husks|h:Nomadic Merchant|h:Patches|h:Pidia|h:Gatekeeper Gostoc,gostoc|g:Isolated Merchant|g:Hermit Merchant|g:Abandoned Merchant|g:Imprisoned Merchant"),"Killing a merchant drops their Bell Bearing, which adds their stock to the Twin Maiden Husks."],
+['Name a cookbook type','gear',A("s:Nomadic Warrior's Cookbook,nomadic warrior|s:Armorer's Cookbook,armorer|s:Glintstone Craftsman's Cookbook,glintstone craftsman|h:Missionary's Cookbook,missionary|h:Perfumer's Cookbook,perfumer|h:Ancient Dragon Apostle's Cookbook,ancient dragon apostle|g:Fevor's Cookbook,fevor|g:Frenzied's Cookbook,frenzied"),'Each cookbook teaches a handful of crafting recipes.'],
+['Name a dragon incantation','magic',A("s:Dragonfire|s:Dragonclaw|h:Rotten Breath|h:Dragonice|h:Dragonmaw|h:Glintstone Breath|h:Magma Breath|g:Agheel's Flame|g:Smarag's Glintstone Breath|g:Borealis's Mist|g:Greyoll's Roar|g:Ekzykes's Decay|g:Theodorix's Magma|k:Placidusax's Ruin"),'Dragon incantations scale with Arcane as well as Faith.'],
+['Name someone who made Elden Ring','lore',A("s:Hidetaka Miyazaki,miyazaki|s:George R. R. Martin,george rr martin,george martin,grrm|h:Yui Tanimura,tanimura|g:Tsukasa Saitoh,saitoh|g:Shoi Miyazawa,miyazawa|g:Yuka Kitamura,kitamura"),'George R. R. Martin wrote the ancient history of the world, set long before the game begins.'],
+['Name an upgrade material','gear',A("s:Smithing Stone|s:Somber Smithing Stone|s:Ancient Dragon Smithing Stone|h:Somber Ancient Dragon Smithing Stone|h:Grave Glovewort|h:Ghost Glovewort|g:Great Grave Glovewort|g:Great Ghost Glovewort"),'Glovewort upgrades spirit ashes at Roderika in Roundtable Hold.'],
+['Name a food or buff item','gear',A("s:Boiled Crab|s:Exalted Flesh|h:Boiled Prawn|h:Pickled Turtle Neck|h:Raw Meat Dumpling|h:Dappled Cured Meat|h:Bloodboil Aromatic|h:Neutralizing Boluses|g:Uplifting Aromatic|g:Spark Aromatic|g:Ironjar Aromatic|g:Stanching Boluses|g:Thawfrost Boluses|g:Clarifying Boluses|g:Preserving Boluses|g:Rejuvenating Boluses|g:Immunizing Cured Meat|g:Invigorating Cured Meat|g:Clarifying Cured Meat"),'Boiled Crab boosts physical damage negation, a favourite before a hard fight.'],
+['Name a throwing item or pot','gear',A("s:Throwing Dagger|s:Fire Pot|s:Rainbow Stone|h:Kukri|h:Lightning Pot|h:Holy Water Pot|h:Poison Pot|h:Rot Pot|h:Sleep Pot|h:Freezing Pot|h:Magic Pot|h:Oil Pot|h:Volcano Pot|h:Rancor Pot|h:Fan Daggers|g:Bone Dart|g:Crystal Dart|g:Glintstone Scrap|g:Explosive Stone|g:Gravity Stone Chunk|g:Gravity Stone Fan|g:Swarm Pot|g:Cursed-Blood Pot|g:Albinauric Pot|g:Giantsflame Fire Pot|g:Fetid Pot|g:Roped Fire Pot|g:Glowstone|k:Large Glintstone Scrap|k:Explosive Stone Clump"),'Pots need a Cracked Pot or Ritual Pot to craft into.'],
+['Name a place ending in Ruins','places',A("s:Waypoint Ruins|s:Dragon-Burnt Ruins,dragon burnt ruins|s:Gatefront Ruins,gatefront|h:Kingsrealm Ruins|h:Laskyar Ruins|h:Caelem Ruins|h:Wyndham Ruins|h:Zamor Ruins|h:Ancient Ruins of Rauh,rauh|h:Moorth Ruins|g:Street of Sages Ruins|g:Tombsward Ruins|g:Witchbane Ruins|g:Purified Ruins|g:Yelough Anix Ruins"),'Many ruins hide a staircase down to a cellar with loot or a boss.'],
+['Name a church or cathedral','places',A("s:Church of Elleh,elleh|s:Church of Vows|h:Cathedral of Dragon Communion|h:Church of Dragon Communion|h:Stormcaller Church|h:Church of Irith|h:Church of the Eclipse|h:Third Church of Marika|h:Fourth Church of Marika|h:Second Church of Marika|g:Callu Baptismal Church|g:Church of Pilgrimage|g:Church of the Plague|g:Church of Repose|g:Church of Inhibition|g:Church of Anticipation|g:Cathedral of the Forsaken|g:Church of the Cuckoo|g:Bellum Church|g:Minor Erdtree Church|k:Church of the Bud|k:Cathedral of Manus Metyr"),'The Church of Elleh is where many players meet Merchant Kale for the first time.'],
+['Name a boss fight against two or more foes','bosses',A("s:Godskin Duo|s:Valiant Gargoyles|h:Demi-Human Chiefs|h:Nox Swordstress & Nox Monk,nox swordstress and nox monk|h:Crucible Knight Ordovis,ordovis|g:Misbegotten Warrior & Crucible Knight,misbegotten warrior and crucible knight|g:Perfumer Tricia & Misbegotten Warrior,perfumer tricia|g:Beastmen of Farum Azula|g:Erdtree Burial Watchdog Duo"),'The Godskin Duo fight keeps reviving each partner until both fall close together.'],
+['Name a talisman from Shadow of the Erdtree','gear',A("s:Two-Headed Turtle Talisman,two headed turtle talisman|s:Crusade Insignia|s:Rellana's Cameo|h:Blessed Blue Dew Talisman|h:Retaliatory Crossed-Tree,retaliatory crossed tree|h:Lacerating Crossed-Tree,lacerating crossed tree|h:Talisman of the Dread|h:Outer God Heirloom|g:Smithing Talisman|g:Dried Bouquet|g:Beloved Stardust|g:Verdigris Discus|g:Shattered Stone Talisman|g:Fine Crucible Feather Talisman"),'The DLC added talismans that reward chaining attacks and dodging.'],
+['Name an enemy from Shadow of the Erdtree','bosses',A("s:Fire Knight|s:Messmer Soldier|s:Furnace Golem|h:Black Knight|h:Horned Warrior|h:Curseblade|h:Red Bear|h:Bloodfiend|g:Man-Fly,man fly|g:Fingercreeper|g:Gravebird|g:Dancer of Ranah"),'Furnace Golems roam the Land of Shadow carrying fire in their bodies.']
+);
+const T2={miss:'Your grip fails. You climb no higher.',wanderer:'Every traveler knows that one. A short climb.',knight:'Solid footing. Up you go.',champion:'Uncommon. A strong ascent.',demigod:'Deep lore. You surge upward.',lord:'A perfect answer. You soar.'};
+for(const k in T2)T[k].t=T2[k];
+const LMS=[[0,'The Roots'],[80,'Ruined Aqueduct'],[180,'Lower Boughs'],[300,'Hollow of the Trunk'],[420,'The Cloud Veil'],[530,'Golden Boughs'],[640,'The Crown']];
+const TIPS=['Close enough counts. "Radahn" finds Starscourge Radahn.','Wrong answers cost nothing. Keep trying until the light fades.','Summon the right ally. One who knows the subject gives a far better hint.','Chain three-diamond answers to build fervor and earn bonus embers.','Rarer answers climb higher. Reach 640 lore to touch the crown.','Spend embers on the colour of your light and the trail it leaves.','Fall and you drop the embers you carry. Answer the next trial to reclaim them.','Reach a new landmark to find grace and refill your flasks.','Rest at grace from the title screen to raise Vigor, Mind and Arcane.'];
+const SHOP={light:[{id:'w-gold',n:'Grace',p:0,v:'#ffd66b'},{id:'w-frost',n:'Frost',p:150,v:'#9fe3ff'},{id:'w-red',n:'Crimson',p:200,v:'#ff6a4a'},{id:'w-dusk',n:'Twilight',p:250,v:'#c0a8ff'},{id:'w-green',n:'Verdant',p:250,v:'#9be8a0'},{id:'w-white',n:'White flame',p:450,v:'#ffffff'},{id:'w-abyss',n:'Abyssal',p:700,v:'#7a5cff',m:1},{id:'w-ember',n:'Dying ember',p:650,v:'#ff7a2a',m:1}],
+ trail:[{id:'t-none',n:'Faint',p:0,v:'faint'},{id:'t-ember',n:'Embers',p:200,v:'ember'},{id:'t-star',n:'Stardust',p:300,v:'star'},{id:'t-petal',n:'Golden petals',p:400,v:'petal'},{id:'t-moth',n:'Pale moths',p:350,v:'moth'},{id:'t-rune',n:'Rune sparks',p:500,v:'rune'},{id:'t-black',n:'Black flame',p:600,v:'black',m:1},{id:'t-moon',n:'Moonlit motes',p:500,v:'moon',m:1},{id:'t-crim',n:'Crimson rain',p:550,v:'crim',m:1}],
+ tree:[{id:'p-gold',n:'Golden',p:0,v:'none'},{id:'p-silver',n:'Silver',p:400,v:'saturate(.12) brightness(1.06) contrast(1.05)'},{id:'p-crimson',n:'Crimson',p:500,v:'hue-rotate(-38deg) saturate(1.35)'},{id:'p-ash',n:'Ashen',p:500,v:'grayscale(.85) brightness(.78) contrast(1.15)'},{id:'p-moon',n:'Moonlit',p:600,v:'hue-rotate(185deg) saturate(.7) brightness(.85)'},{id:'p-verd',n:'Verdant',p:600,v:'hue-rotate(50deg) saturate(.9)'}]};
+const SUM=25,LIN=30,ROUNDS=7,MS0=25000,TOPS=650;
+const MSx=()=>MS0+(save.lv?save.lv.mind:0)*3000,maxFl=()=>1+save.lv.vig,emMult=()=>1+save.lv.arc*.1;let MS=MS0;
+
+// save
+const old=store.get('lb-save',{});
+let save={emb:old.emb??50,own:['w-gold','t-none','p-gold'],light:'w-gold',trail:'t-none',tree:'p-gold',titles:[],title:'',hard:false,week:{id:'',days:{}},...store.get('lb2-save',{})};
+save.stats={played:0,streak:0,last:'',best:0,lords:0,tiers:{},...(save.stats||{})};if(!save.own.includes('p-gold'))save.own.push('p-gold');save.tree=save.tree||'p-gold';save.titles=save.titles||[];save.lv={vig:0,mind:0,arc:0,...(save.lv||{})};save.inv={flask:0,dust:0,eye:0,...(save.inv||{})};save.mb=save.mb||{};
+const persist=()=>store.set('lb2-save',save);
+const item=id=>[...SHOP.light,...SHOP.trail,...SHOP.tree].find(i=>i.id===id);
+let LIGHT='#ffd66b',TRAIL='faint';
+function gear(){LIGHT=item(save.light).v;TRAIL=item(save.trail).v;$('w').style.filter=item(save.tree).v;$('embn').textContent=save.emb}
+
+// ===== world =====
+const cv=$('w'),g=cv.getContext('2d');
+let W=0,H=0,DPR,WH,CX,TW,C0,S={};
+const hw=y=>TW*(1+2.4*Math.exp(-y/(H*.16)))*(y>C0?Math.max(.35,1-(y-C0)/(WH-C0)*.8):1);
+const spread=y=>y>C0?Math.pow((y-C0)/(WH-C0),1.4)*W*.62:0;
+function build(){
+ const r=rng(5);CX=W*.5;TW=Math.min(W*.075,120);WH=H*6.6;C0=WH*.66;
+ S.str=Array.from({length:34},(_,i)=>({u:(i/33)*2-1+(r()-.5)*.08,p:r()*6.28,tw:.5+r(),w:.8+r()*3.2,lt:r()<.55}));
+ S.br=Array.from({length:12},(_,k)=>({y:WH*(.2+.44*k/11)+(r()-.5)*H*.2,d:k%2?1:-1,len:W*(.16+r()*.22),lift:H*(.1+r()*.22),w:5+r()*9}));
+ S.lf=[];
+ for(let i=0;i<2400;i++){const f=r(),y=C0+H*.3+f*(WH-C0),hwid=W*(.12+.62*Math.sin(Math.min(1,f*1.25)*Math.PI/2));S.lf.push({x:CX+(r()*2-1)*hwid*(.4+.6*r()),y,s:.5+r()*2.6,p:r()*6.28,b:r()<.12})}
+ for(const b of S.br)for(let i=0;i<38;i++){const t=.5+r()*.6;S.lf.push({x:CX+b.d*b.len*t+(r()-.5)*90,y:b.y+b.lift*t+(r()-.5)*70,s:.5+r()*2.2,p:r()*6.28,b:r()<.1})}
+ S.blob=Array.from({length:90},()=>{const f=r(),y=C0+H*.6+f*(WH-C0-H*.4);return{x:CX+(r()*2-1)*W*(.15+.5*Math.sin(Math.min(1,f*1.3)*Math.PI/2)),y,r:H*(.1+r()*.2)}});
+ S.root=Array.from({length:16},(_,i)=>{const d=i%2?1:-1,u=r();return{x0:CX+d*TW*(.6+u*2.2),x1:CX+d*W*(.08+u*.42),y1:-(H*(.02+r()*.12)),c:H*(.05+r()*.12),w:3+r()*12}});
+ // ruins (y negative = up)
+ const far=new Path2D();{let x=-20,y=-H*.22;far.moveTo(-20,40);far.lineTo(x,y);while(x<W+20){x+=20+r()*50;y=Math.min(-H*.1,Math.max(-H*.38,y+(r()-.5)*H*.08));far.lineTo(x,y);if(r()<.15){far.lineTo(x,y-H*(.08+r()*.12));far.lineTo(x+8,y-H*(.08+r()*.1));far.lineTo(x+12,y)}}far.lineTo(W+20,40);far.closePath()}
+ const aq=new Path2D(),n=Math.max(5,Math.round(W/120)),aw=W*.92/n,top=H*.3,bh=H*.035,pw=aw*.2,R=(aw-pw)/2;
+ for(let i=0;i<n;i++){const x0=W*.04+i*aw;if(r()<.18)continue;const h=r()<.25?top*(.4+r()*.4):top;aq.rect(x0,-h,pw,h);
+  if(h===top){aq.moveTo(x0+pw,-top+bh);aq.lineTo(x0+aw,-top+bh);aq.lineTo(x0+aw,-top+bh+R);aq.arc(x0+pw+R,-top+bh+R,R,0,Math.PI,true);aq.closePath();aq.rect(x0,-top,aw+(i<n-1?1:0),bh)}}
+ const near=new Path2D();
+ {near.moveTo(-10,40);let y=-H*.28;near.lineTo(-10,y);near.lineTo(W*.05,y-H*.04);near.lineTo(W*.12,-H*.24);near.lineTo(W*.2,-H*.12);near.lineTo(W*.24,0);near.lineTo(W*.24,40);near.closePath();
+  const tw=(x,w,h,base)=>{near.rect(x,base-h,w,h);for(let c=0;c<w;c+=w/4)near.rect(x+c,base-h-w*.18,w/8,w*.18)};
+  tw(W*.015,W*.035,H*.2,-H*.3);tw(W*.06,W*.028,H*.14,-H*.31);tw(W*.1,W*.022,H*.1,-H*.25);
+  tw(W*.63,W*.024,H*.44,0);tw(W*.66,W*.014,H*.3,0);
+  near.moveTo(W*.84,40);near.lineTo(W*.86,-H*.18);near.lineTo(W*.9,-H*.26);near.lineTo(W*.95,-H*.3);near.lineTo(W+10,-H*.36);near.lineTo(W+10,40);near.closePath()}
+ S.far=far;S.aq=aq;S.near=near;
+ S.tree=[[W*.93,-H*.34,H*.1],[W*.97,-H*.39,H*.07],[W*.89,-H*.27,H*.05],[W*.79,-H*.06,H*.08]];
+ S.cl=Array.from({length:26},()=>({x:r()*1.6,y:H*(.1+r()*1.6)+r()*WH*.15,r:W*(.25+r()*.35),a:.35+r()*.4,v:.6+r()*1.4,d:r()<.7}));
+ S.tn=[];for(const b of S.br)for(let i=0;i<7;i++){const t2=.3+r()*.7;S.tn.push({b,t:t2,len:H*(.05+r()*.16),p:r()*6.28})}
+ for(let i=0;i<10;i++){const d=i%2?1:-1,u=r();S.root.push({x0:CX+d*TW*(.4+u*1.4),x1:CX+d*W*(.15+u*.55),y1:-(H*(.0+r()*.06)),c:H*(.12+r()*.18),w:8+r()*16,dk:1})}
+ S.shaft=Array.from({length:7},()=>({x:r(),w:.03+r()*.07,a:.05+r()*.08,p:r()*6.28}));
+}
+function fit(){const oh=H;DPR=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*DPR|0;cv.height=H*DPR|0;build();if(oh&&oh!==H){const k=H/oh,ow=wisp,ot=wispT,od=dropY;wisp=ow*k;wispT=ot*k;if(od!==null)dropY=od*k;cam*=k;if(mode==='finale')ZT=Math.min(1,H/(WH*1.02))}}
+fit();addEventListener('resize',fit);
+const lerp=(a,b,t)=>a+(b-a)*t;
+const mix=(c1,c2,t)=>{const p=s=>[1,3,5].map(i=>parseInt(s.slice(i,i+2),16));const a=p(c1),b=p(c2);return`rgb(${a.map((v,i)=>Math.round(lerp(v,b[i],t))).join(',')})`};
+const ramp=(cols,t)=>{t=Math.max(0,Math.min(.999,t))*(cols.length-1);const i=Math.floor(t);return mix(cols[i],cols[i+1],t-i)};
+let nextBolt=6000,bolt=null,crows=[],nextCrow=4000,dropY=null,wisp=0,wispT=0,cam=0,mode='home',shk=0,mote=[],trail=[],last=0,bloom=0,fx=[],nextEv=8000,night=0;
+const tod=()=>{const h=new Date().getHours()+new Date().getMinutes()/60;return h>=20||h<5?1:h>=18?(h-18)/2:h<7?(7-h)/2:0};night=tod();setInterval(()=>night=tod(),60000);
+function gust(n){for(let i=0;i<n;i++)fx.push({k:'p',x:-20-Math.random()*W*.4,y:Math.random()*H,vx:3+Math.random()*5,vy:(Math.random()-.4)*1.2,r:Math.random()*6,vr:(Math.random()-.5)*.2,s:3+Math.random()*4,l:1})}
+const base=()=>H*.84;
+let Z=1,ZT=1;const setT=p=>g.setTransform(DPR*Z,0,0,DPR*Z,DPR*W/2*(1-Z),DPR*(H/2+Z*(base()+cam*p-H/2)));
+const climbY=s=>H*.32+Math.pow(Math.min(1,s/TOPS),.9)*(WH-H*.62-H*.32);
+function frame(t){
+ const dt=Math.min(50,t-last||16);last=t;
+ wisp+=(wispT-wisp)*Math.min(1,dt*.0028);
+ Z+=(ZT-Z)*Math.min(1,dt*.0012);let ct=mode==='home'?(Math.sin(t/9000)*.5+.5)*H*1.4:mode==='finale'?WH*.46-base()+H/2:wisp-H*.42;if(mode!=='finale')ct=Math.max(0,Math.min(WH-H,ct));
+ cam+=(ct-cam)*Math.min(1,dt*(mode==='home'?.002:mode==='finale'?.0015:.0035));
+ const sh=shk>0?(Math.random()-.5)*shk:0;shk*=.9;if(shk<.3)shk=0;
+ const f=cam/(WH-H);
+ g.setTransform(DPR,0,0,DPR,sh*DPR,0);
+ // sky
+ const sk=g.createLinearGradient(0,0,0,H);
+ sk.addColorStop(0,ramp(['#15130d','#2a2416','#4a3b1d','#7a5e28'],f+.15));
+ sk.addColorStop(.6,ramp(['#4a3f22','#6b5528','#93722e','#b8903c'],f));
+ sk.addColorStop(1,ramp(['#2a2414','#3e321a','#5c4820','#7d6228'],f));
+ g.fillStyle=sk;g.fillRect(-20,0,W+40,H);
+ // crown sun
+ const cy=base()-(WH-H*.2)+cam*.6;
+ const ca=.18+f*.38,cg=g.createRadialGradient(CX,cy,0,CX,cy,Math.max(W,H)*.75);cg.addColorStop(0,`rgba(255,248,215,${ca})`);cg.addColorStop(.3,`rgba(255,225,150,${ca*.35})`);cg.addColorStop(1,'rgba(255,220,140,0)');g.fillStyle=cg;g.fillRect(-20,0,W+40,H);
+ // storm clouds
+ setT(.22);for(const c of S.cl){const x=((c.x+t*c.v/1e5)%1.6-.3)*W,y=-c.y,gr=g.createRadialGradient(x,y,0,x,y,c.r);gr.addColorStop(0,`rgba(${c.d?'18,15,9':'60,48,26'},${c.a})`);gr.addColorStop(1,'rgba(18,15,9,0)');g.fillStyle=gr;g.save();g.translate(x,y);g.scale(1,.45);g.translate(-x,-y);g.fillRect(x-c.r,y-c.r,c.r*2,c.r*2);g.restore()}
+ g.setTransform(DPR,0,0,DPR,0,0);
+ if(!RM&&t>nextBolt){nextBolt=t+9000+Math.random()*16000;bolt={x:W*(.1+Math.random()*.8),l:1,seg:Array.from({length:9},()=>(Math.random()-.5)*60)};if(ac)thunder()}
+ if(bolt){bolt.l-=.04;if(bolt.l<=0)bolt=null;else{g.fillStyle=`rgba(255,245,220,${bolt.l*bolt.l*.25})`;g.fillRect(0,0,W,H);g.strokeStyle=`rgba(255,250,235,${bolt.l})`;g.lineWidth=2;g.shadowColor='#fff3c4';g.shadowBlur=18;g.beginPath();let bx=bolt.x,by=0;g.moveTo(bx,by);bolt.seg.forEach(d=>{bx+=d;by+=H*.06;g.lineTo(bx,by)});g.stroke();g.shadowBlur=0}}
+ // night
+ if(night>0){g.fillStyle=`rgba(10,14,38,${night*.55})`;g.fillRect(-20,0,W+40,H);g.fillStyle='#fff';for(let i=0;i<120;i++){const x=(i*137.5%1)*W||(i*97)%W,y=(i*61)%Math.round(H*.6);g.globalAlpha=night*(.3+.5*Math.abs(Math.sin(t/1500+i)));g.fillRect((i*233)%W,y,1.4,1.4)}g.globalAlpha=1}
+ // far ruins
+ setT(.4);g.translate(sh,0);g.fillStyle='rgba(42,36,22,.6)';g.fill(S.far);
+ // god rays
+ g.setTransform(DPR,0,0,DPR,0,0);g.globalCompositeOperation='lighter';
+ for(const s of S.shaft){const x=(s.x*1.4-.2)*W+Math.sin(t/7000+s.p)*W*.03,w=s.w*W,gr=g.createLinearGradient(0,0,0,H);gr.addColorStop(0,`rgba(255,225,160,${s.a*.7})`);gr.addColorStop(1,'rgba(255,240,190,0)');g.fillStyle=gr;g.beginPath();g.moveTo(x,-10);g.lineTo(x+w,-10);g.lineTo(x+w-W*.25,H);g.lineTo(x-W*.25-w,H);g.fill()}
+ g.globalCompositeOperation='source-over';
+ // aqueduct mid layer
+ setT(.75);g.translate(sh,0);g.fillStyle='rgba(34,30,18,.78)';g.fill(S.aq);
+ // trunk
+ setT(1);g.translate(sh,0);
+ const cyw=cam+base()-H/2,hh=H/2/Z,y0=Math.max(-10,cyw-hh-H*.25),y1=Math.min(WH,cyw+hh+H*.1),st=Z<.6?10:6;
+ // glow
+ g.globalCompositeOperation='lighter';
+ {const gw=TW*6,gr=g.createLinearGradient(CX-gw,0,CX+gw,0);gr.addColorStop(0,'rgba(255,220,130,0)');gr.addColorStop(.5,'rgba(255,225,150,.18)');gr.addColorStop(1,'rgba(255,220,130,0)');g.fillStyle=gr;g.fillRect(CX-gw,-y1,gw*2,y1-y0)}
+ g.globalCompositeOperation='source-over';
+ // roots
+ if(y0<H*.6){for(const rt of S.root){g.lineCap='round';for(const[w,c]of[[rt.w+3,'rgba(255,215,140,.55)'],[rt.w,rt.dk?'rgba(48,38,18,.96)':'rgba(150,118,55,.95)']]){g.strokeStyle=c;g.lineWidth=w;g.beginPath();g.moveTo(rt.x0,-H*.05);g.quadraticCurveTo(lerp(rt.x0,rt.x1,.4),-rt.c,rt.x1,rt.y1+H*.08);g.stroke()}}}
+ // branches
+ for(const b of S.br){if(b.y+b.lift<y0-50||b.y>y1+50)continue;const x0=CX+b.d*hw(b.y)*.7,gr=g.createLinearGradient(x0,0,CX+b.d*b.len,0);gr.addColorStop(0,'rgba(170,135,60,.95)');gr.addColorStop(1,'rgba(50,40,18,.5)');g.strokeStyle=gr;g.lineWidth=b.w;g.lineCap='round';g.beginPath();g.moveTo(x0,-b.y);g.quadraticCurveTo(CX+b.d*b.len*.5,-(b.y+b.lift*.15),CX+b.d*b.len,-(b.y+b.lift));g.stroke()}
+ for(const d of S.tn){const b=d.b;if(b.y+b.lift<y0-200||b.y>y1+50)continue;const ex=CX+b.d*b.len*d.t,ey=b.y+b.lift*d.t*d.t;const sw=Math.sin(t/1600+d.p)*14;g.strokeStyle='rgba(60,48,22,.75)';g.lineWidth=1.4;g.beginPath();g.moveTo(ex,-ey);g.quadraticCurveTo(ex+sw*.5,-(ey-d.len*.5),ex+sw,-(ey-d.len));g.stroke();g.fillStyle='rgba(255,215,120,.7)';g.beginPath();g.arc(ex+sw,-(ey-d.len),1.6,0,7);g.fill()}
+ // body
+ const YE=C0+H*.9,tp=y=>Math.max(0,Math.min(1,(YE-y)/(H*.7))),ye=Math.min(y1,YE);
+ if(ye>y0){const gr=g.createLinearGradient(CX-TW*3,0,CX+TW*3,0);gr.addColorStop(.18,'rgba(38,30,14,.97)');gr.addColorStop(.38,'rgba(140,108,48,.96)');gr.addColorStop(.5,'rgba(255,236,180,.96)');gr.addColorStop(.62,'rgba(140,108,48,.96)');gr.addColorStop(.82,'rgba(38,30,14,.97)');
+  g.fillStyle=gr;g.beginPath();for(let y=y0;y<=ye;y+=st)g.lineTo(CX-(hw(y)*1.04+spread(y)*.15)*tp(y)+Math.sin(y*.006)*4,-y);for(let y=ye;y>=y0;y-=st)g.lineTo(CX+(hw(y)*1.04+spread(y)*.15)*tp(y)+Math.sin(y*.007+1)*4,-y);g.fill()}
+ // strands
+ g.lineCap='round';
+ for(const s of S.str){g.strokeStyle=s.lt?'rgba(255,240,200,.35)':'rgba(30,22,10,.65)';g.lineWidth=s.w*(s.lt?1:1.4);g.beginPath();
+  for(let y=y0;y<=y1;y+=st){const x=CX+s.u*(hw(y)+spread(y)*s.tw)+Math.sin(y*.0032*s.tw+s.p)*hw(y)*.24;y===y0?g.moveTo(x,-y):g.lineTo(x,-y)}g.stroke()}
+ g.globalCompositeOperation='lighter';
+ for(const s of S.str){if(!s.lt)continue;let prev=null;for(let y=y0;y<=y1;y+=st*2){const a=Math.max(0,Math.sin(y*.006-t*.0016+s.p*3));const x=CX+s.u*(hw(y)+spread(y)*s.tw)+Math.sin(y*.0032*s.tw+s.p)*hw(y)*.24;if(prev&&a>.55){g.strokeStyle=`rgba(255,215,120,${(a-.55)*1.6})`;g.lineWidth=s.w+1.5;g.beginPath();g.moveTo(prev[0],-prev[1]);g.lineTo(x,-y);g.stroke()}prev=[x,y]}}
+ g.globalCompositeOperation='source-over';
+ // canopy blobs + leaves
+ for(const b of S.blob){if(b.y+b.r<y0||b.y-b.r>y1)continue;const gr=g.createRadialGradient(b.x+b.r*.2,-b.y+b.r*.15,0,b.x+b.r*.2,-b.y+b.r*.15,b.r*.9);gr.addColorStop(0,'rgba(118,96,36,.42)');gr.addColorStop(1,'rgba(120,100,40,0)');g.fillStyle=gr;g.fillRect(b.x-b.r,-b.y-b.r,b.r*2.2,b.r*2.2)}
+ for(const l of S.lf){if(l.y<y0||l.y>y1||l.b)continue;g.fillStyle=`rgba(150,118,42,${.45+.2*Math.sin(t/1300+l.p)})`;g.beginPath();g.arc(l.x+3,-l.y+2,l.s*2.4,0,7);g.fill()}
+ g.globalCompositeOperation='lighter';
+ for(const b of S.blob){if(b.y+b.r<y0||b.y-b.r>y1)continue;const gr=g.createRadialGradient(b.x,-b.y,0,b.x,-b.y,b.r);gr.addColorStop(0,'rgba(255,230,140,.2)');gr.addColorStop(1,'rgba(255,215,110,0)');g.fillStyle=gr;g.fillRect(b.x-b.r,-b.y-b.r,b.r*2,b.r*2)}
+ for(const l of S.lf){if(l.y<y0||l.y>y1)continue;const a=.35+.35*Math.sin(t/900+l.p);g.fillStyle=l.b?`rgba(255,255,235,${a})`:`rgba(255,215,110,${a})`;g.beginPath();g.arc(l.x+Math.sin(t/2000+l.p)*2,-l.y,l.s,0,7);g.fill()}
+ g.globalCompositeOperation='source-over';
+ // near ruins + ground
+ if(y0<H*.6){g.fillStyle='rgba(16,14,9,.97)';g.fill(S.near);g.fillStyle='rgba(12,11,7,.98)';for(const[x,y,rr]of S.tree){g.beginPath();g.arc(x,y,rr,0,7);g.arc(x-rr*.7,y+rr*.4,rr*.7,0,7);g.arc(x+rr*.7,y+rr*.3,rr*.75,0,7);g.fill();g.fillRect(x-3,y,6,-y+2)}
+  const gg=g.createLinearGradient(0,-H*.04,0,H*.3);gg.addColorStop(0,'#14120b');gg.addColorStop(1,'#050403');g.fillStyle=gg;g.fillRect(-W*4,-H*.02,W*9,H*.4)}
+ // cloud veil
+ const vy=WH*.56;if(Math.abs(vy-cam-H*.5)<H*1.4){g.globalCompositeOperation='lighter';for(let i=0;i<6;i++){const x=((i*.23+t/60000)%1.4-.2)*W,y=vy+Math.sin(i*2.1)*H*.12,rx=W*.5,gr=g.createRadialGradient(x,-y,0,x,-y,rx);gr.addColorStop(0,'rgba(255,240,200,.28)');gr.addColorStop(1,'rgba(255,240,200,0)');g.fillStyle=gr;g.fillRect(x-rx,-y-rx,rx*2,rx*2)}g.globalCompositeOperation='source-over'}
+ // wisp + trail
+ if(mode!=='home'){const wy=wisp,wx=CX+Math.sin(wy*.004)*hw(wy)*.75+spread(wy)*.05;
+  if(!RM&&Math.random()<(TRAIL==='faint'?.25:.9))trail.push({x:wx+(Math.random()-.5)*8,y:wy+(Math.random()-.5)*8,vx:(Math.random()-.5)*.6,vy:-.2-Math.random()*.6,l:1,s:TRAIL==='petal'||TRAIL==='moth'?3+Math.random()*3:1+Math.random()*2.2});
+  g.globalCompositeOperation='lighter';
+  for(const p of trail){p.x+=p.vx;p.y+=p.vy;p.l-=TRAIL==='faint'?.025:.012;const c=TRAIL==='black'?'150,80,255':TRAIL==='moon'?'160,205,255':TRAIL==='crim'?'255,60,60':TRAIL==='ember'?'255,140,60':TRAIL==='star'?'230,235,255':TRAIL==='petal'?'255,215,110':TRAIL==='moth'?'245,245,255':TRAIL==='rune'?'255,220,120':'255,235,190';
+   g.fillStyle=`rgba(${c},${Math.max(0,p.l)*.8})`;if(TRAIL==='moth'){const fl=Math.abs(Math.sin(t/60+p.s*9));g.beginPath();g.ellipse(p.x-p.s*.6,-p.y,p.s*.9*fl+.3,p.s*.5,0,0,7);g.ellipse(p.x+p.s*.6,-p.y,p.s*.9*fl+.3,p.s*.5,0,0,7);g.fill()}else if(TRAIL==='rune'){g.save();g.translate(p.x,-p.y);g.rotate(Math.PI/4);g.fillRect(-p.s,-p.s,p.s*2,p.s*2);g.restore()}else if(TRAIL==='petal'){g.save();g.translate(p.x,-p.y);g.rotate(p.l*6);g.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);g.restore()}else if(TRAIL==='star'&&p.s>2.4){g.fillRect(p.x-p.s*1.5,-p.y-.5,p.s*3,1);g.fillRect(p.x-.5,-p.y-p.s*1.5,1,p.s*3)}else{g.beginPath();g.arc(p.x,-p.y,p.s,0,7);g.fill()}}
+  trail=trail.filter(p=>p.l>0);
+  if(dropY!==null){const dx=CX+Math.sin(dropY*.004)*hw(dropY)*.75,dr=TW*(1.1+.25*Math.sin(t/220)),dg=g.createRadialGradient(dx,-dropY,0,dx,-dropY,dr);dg.addColorStop(0,'rgba(255,240,200,.95)');dg.addColorStop(.2,'rgba(255,120,60,.75)');dg.addColorStop(1,'rgba(255,90,40,0)');g.fillStyle=dg;g.fillRect(dx-dr,-dropY-dr,dr*2,dr*2);if(Math.random()<.4)trail.push({x:dx+(Math.random()-.5)*10,y:dropY,vx:(Math.random()-.5)*.4,vy:.4+Math.random()*.6,l:.8,s:1+Math.random()*1.5})}
+  const pul=1+Math.sin(t/300)*.08,R=TW*1.6*pul,wg=g.createRadialGradient(wx,-wy,0,wx,-wy,R);wg.addColorStop(0,'rgba(255,255,255,1)');wg.addColorStop(.12,LIGHT);wg.addColorStop(.35,LIGHT+'66');wg.addColorStop(1,LIGHT+'00');
+  g.fillStyle=wg;g.fillRect(wx-R,-wy-R,R*2,R*2);g.globalCompositeOperation='source-over'}
+ // foreground mist
+ g.setTransform(DPR,0,0,DPR,0,0);
+ const fy=base()+cam;if(fy>H*.4){const fg=g.createLinearGradient(0,fy-H*.35,0,fy);fg.addColorStop(0,'rgba(245,230,180,0)');fg.addColorStop(1,'rgba(150,135,100,.3)');g.fillStyle=fg;g.fillRect(0,fy-H*.35,W,H*.35)}
+ // motes
+ if(!RM&&mote.length<90&&Math.random()<.5)mote.push({x:Math.random()*W,y:H+5,vx:(Math.random()-.5)*.3,vy:-.3-Math.random()*.7,s:.6+Math.random()*1.8,l:1,d:.0015+Math.random()*.003});
+ g.globalCompositeOperation='lighter';
+ for(const p of mote){p.x+=p.vx+Math.sin((p.y+p.x)/60)*.25;p.y+=p.vy;p.l-=p.d;g.fillStyle=`rgba(255,225,150,${Math.max(0,p.l)*.7})`;g.beginPath();g.arc(p.x,p.y,p.s,0,7);g.fill()}
+ mote=mote.filter(p=>p.l>0);
+ // ash
+ if(!RM&&Math.random()<.6)fx.push({k:'a',x:Math.random()*W,y:-5,vx:.3+Math.random()*.6,vy:.4+Math.random()*.8,s:.6+Math.random()*1.4,l:1});
+ // crows
+ if(!RM&&t>nextCrow){nextCrow=t+12000+Math.random()*20000;const n=3+Math.random()*5|0,y=H*(.12+Math.random()*.3),dir=Math.random()<.5?1:-1;for(let i=0;i<n;i++)crows.push({x:dir>0?-40-i*30-Math.random()*40:W+40+i*30+Math.random()*40,y:y+(Math.random()-.5)*60,v:dir*(1.6+Math.random()*.8),p:Math.random()*6,s:5+Math.random()*4})}
+ g.globalCompositeOperation='source-over';g.strokeStyle='rgba(10,8,5,.85)';g.lineWidth=1.8;
+ for(const c of crows){c.x+=c.v;c.y+=Math.sin(t/500+c.p)*.3;const w=Math.sin(t/110+c.p)*c.s*.7;g.beginPath();g.moveTo(c.x-c.s,c.y-w);g.quadraticCurveTo(c.x-c.s*.4,c.y-w*.3,c.x,c.y);g.quadraticCurveTo(c.x+c.s*.4,c.y-w*.3,c.x+c.s,c.y-w);g.stroke()}
+ crows=crows.filter(c=>c.x>-300&&c.x<W+300);
+ g.globalCompositeOperation='lighter';
+ // events
+ if(!RM&&t>nextEv){nextEv=t+18000+Math.random()*22000;if(night>.4||Math.random()<.35)fx.push({k:'s',x:Math.random()*W*.8+W*.1,y:Math.random()*H*.3,vx:-(6+Math.random()*5),vy:3+Math.random()*2,l:1});else gust(50)}
+ for(const p of fx){if(p.k==='s'){p.x+=p.vx;p.y+=p.vy;p.l-=.012;const gr=g.createLinearGradient(p.x,p.y,p.x-p.vx*14,p.y-p.vy*14);gr.addColorStop(0,`rgba(255,250,230,${p.l})`);gr.addColorStop(1,'rgba(255,250,230,0)');g.strokeStyle=gr;g.lineWidth=2;g.beginPath();g.moveTo(p.x,p.y);g.lineTo(p.x-p.vx*14,p.y-p.vy*14);g.stroke()}
+  else if(p.k==='a'){p.x+=p.vx+Math.sin(p.y/40)*.3;p.y+=p.vy;if(p.y>H+5)p.l=0;g.fillStyle='rgba(190,180,160,.35)';g.fillRect(p.x,p.y,p.s,p.s)}
+  else{p.x+=p.vx;p.y+=p.vy+Math.sin(t/400+p.r)*.6;p.r+=p.vr;if(p.x>W+30)p.l=0;g.save();g.translate(p.x,p.y);g.rotate(p.r);g.fillStyle='rgba(255,215,110,.8)';g.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);g.restore()}}
+ fx=fx.filter(p=>p.l>0);
+ if(bloom>.01){const bg=g.createRadialGradient(W/2,H*.4,0,W/2,H*.4,Math.max(W,H));bg.addColorStop(0,`rgba(255,250,225,${bloom*.9})`);bg.addColorStop(.5,`rgba(255,225,150,${bloom*.45})`);bg.addColorStop(1,'rgba(255,220,140,0)');g.fillStyle=bg;g.fillRect(0,0,W,H);bloom*=.985}
+ g.globalCompositeOperation='source-over';
+ requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+function burst(n,c='255,235,170'){const wx=CX+Math.sin(wisp*.004)*hw(wisp)*.75;for(let i=0;i<n;i++){const a=Math.random()*7,s=Math.random()*4;trail.push({x:wx,y:wisp,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:1,s:1+Math.random()*2.5})}}
+
+// ===== audio =====
+let ac=null,master=null,sfxB=null,ambB=null,mus=null,seq=null,windN=null,musicOn=store.get('lb-music',true);
+const actx=()=>{if(!ac){ac=new(window.AudioContext||window.webkitAudioContext)();master=ac.createGain();master.gain.value=.85;
+ const rv=ac.createConvolver(),len=ac.sampleRate*4.5,buf=ac.createBuffer(2,len,ac.sampleRate);for(let c=0;c<2;c++){const d=buf.getChannelData(c);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2.8)}rv.buffer=buf;
+ const wet=ac.createGain();wet.gain.value=.65;master.connect(ac.destination);master.connect(rv);rv.connect(wet).connect(ac.destination);sfxB=ac.createGain();ambB=ac.createGain();sfxB.connect(master);ambB.connect(master);applyVol()}if(ac.state==='suspended')ac.resume();return ac};
+const tone=(f,d,type='sine',v=.05,when=0,glide,dest)=>{try{const a=actx(),o=a.createOscillator(),gg=a.createGain(),t=a.currentTime+when;o.type=type;o.frequency.setValueAtTime(f,t);if(glide)o.frequency.exponentialRampToValueAtTime(glide,t+d);gg.gain.setValueAtTime(.0001,t);gg.gain.exponentialRampToValueAtTime(v,t+.01);gg.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(gg).connect(dest||sfxB||master);o.start(t);o.stop(t+d+.05)}catch(e){}};
+function applyVol(){if(!ac)return;const k=.05;master.gain.setTargetAtTime(OPT.master,ac.currentTime,k);sfxB.gain.setTargetAtTime(OPT.sfx,ac.currentTime,k);ambB.gain.setTargetAtTime(OPT.amb,ac.currentTime,k);if(mus)mus.gain.setTargetAtTime(OPT.music*.8,ac.currentTime,k)}
+const thunder=()=>{try{const a=actx(),t=a.currentTime+.4+Math.random()*.8,b=a.createBuffer(1,a.sampleRate*3,a.sampleRate),d=b.getChannelData(0);let v=0;for(let i=0;i<d.length;i++){v=v*.98+(Math.random()*2-1)*.2;d[i]=v}const s2=a.createBufferSource(),f=a.createBiquadFilter(),gg=a.createGain();s2.buffer=b;f.type='lowpass';f.frequency.value=180;gg.gain.setValueAtTime(.0001,t);gg.gain.exponentialRampToValueAtTime(.5,t+.15);gg.gain.exponentialRampToValueAtTime(.0001,t+2.8);s2.connect(f).connect(gg).connect(ambB||master);s2.start(t)}catch(e){}};
+const gulp=()=>{[0,.18,.36].forEach(w=>tone(180+Math.random()*40,.16,'sine',.06,w,90));setTimeout(()=>toll(392,.03),500)};
+const toll=(f,v,when=0,dest)=>[1,2.01,2.76,4.07,5.4].forEach((r,i)=>tone(f*r,5-i*.8,'sine',v/(1+i*.9),when,0,dest));
+const bell=()=>toll(196,.045);
+const tick=()=>tone(1180,.04,'sine',.012);
+function choir(f,t,dur,v,dest){try{const out=ac.createGain();out.gain.setValueAtTime(.0001,t);out.gain.exponentialRampToValueAtTime(v,t+dur*.4);out.gain.exponentialRampToValueAtTime(.0001,t+dur);out.connect(dest||sfxB||master);
+ const f1=ac.createBiquadFilter(),f2=ac.createBiquadFilter();f1.type=f2.type='bandpass';f1.frequency.value=650;f2.frequency.value=1080;f1.Q.value=5;f2.Q.value=7;f1.connect(out);f2.connect(out);
+ const lfo=ac.createOscillator(),lg=ac.createGain();lfo.frequency.value=4.6+Math.random();lg.gain.value=f*.006;lfo.connect(lg);
+ for(const det of[-7,0,7]){const o=ac.createOscillator();o.type='sawtooth';o.frequency.value=f;o.detune.value=det;lg.connect(o.frequency);o.connect(f1);o.connect(f2);o.start(t);o.stop(t+dur+.1)}lfo.start(t);lfo.stop(t+dur+.1)}catch(e){}}
+const rise=n=>{actx();const sc=[293.7,311.1,349.2,440,466.2,587.3,622.3,698.5,880,932.3];for(let i=0;i<2+n;i++)tone(sc[i],2.6,'triangle',.028,i*.11);if(n>=3)choir(293.7,ac.currentTime+.2,3.5,.05);if(n>=4)choir(440,ac.currentTime+.3,3.5,.04);if(n===5){toll(293.7,.05,.5);choir(587.3,ac.currentTime+.6,4,.035)}};
+const fail=()=>{actx();toll(55,.14);tone(98,2.4,'sawtooth',.02,0,62)};
+function startMusic(){if(seq||!musicOn)return;actx();mus=ac.createGain();mus.gain.value=OPT.music*.8;mus.connect(master);
+ // wind
+ const b=ac.createBuffer(1,ac.sampleRate*3,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+ windN=ac.createBufferSource();windN.buffer=b;windN.loop=true;const wf=ac.createBiquadFilter(),wg=ac.createGain(),wl=ac.createOscillator(),wlg=ac.createGain();
+ wf.type='bandpass';wf.frequency.value=420;wf.Q.value=.8;wg.gain.value=.05;wl.frequency.value=.06;wlg.gain.value=260;wl.connect(wlg).connect(wf.frequency);windN.connect(wf).connect(wg).connect(ambB);windN.start();wl.start();
+ const CH=[[73.42,146.83,174.61,220],[77.78,155.56,196,233.08],[65.41,130.81,155.56,196],[73.42,146.83,174.61,207.65]];
+ const HI=[587.3,622.3,698.5,880,932.3,1046.5,1174.7];
+ let bar=0,next=ac.currentTime+.2;const BAR=8;
+ seq=setInterval(()=>{while(next<ac.currentTime+.5){const c=CH[bar%4];
+  const o=ac.createOscillator(),gg=ac.createGain();o.frequency.value=c[0];gg.gain.setValueAtTime(.0001,next);gg.gain.exponentialRampToValueAtTime(.1,next+2.5);gg.gain.exponentialRampToValueAtTime(.0001,next+BAR+1);o.connect(gg).connect(mus);o.start(next);o.stop(next+BAR+1.1);
+  c.slice(1).forEach((f,i)=>choir(f,next+i*.4,BAR+1.5,.022,mus));
+  if(bar%2===0)toll(c[0]*2,.028,next-ac.currentTime+1.5,mus);
+  for(let i=0;i<3;i++)if(Math.random()<.5){const f=HI[Math.floor(Math.random()*HI.length)],t=next+1+i*2.3+Math.random()*.5,o2=ac.createOscillator(),g2=ac.createGain();o2.type='triangle';o2.frequency.value=f;g2.gain.setValueAtTime(.0001,t);g2.gain.exponentialRampToValueAtTime(.016,t+.02);g2.gain.exponentialRampToValueAtTime(.0001,t+3.2);o2.connect(g2).connect(mus);o2.start(t);o2.stop(t+3.3)}
+  next+=BAR;bar++}},250)}
+function stopMusic(){clearInterval(seq);seq=null;try{windN&&windN.stop()}catch(e){}windN=null;if(mus){mus.gain.setTargetAtTime(0,ac.currentTime,.4);mus=null}}
+const sndI=()=>$('sndx').style.display=musicOn?'none':'block';sndI();
+$('snd').onclick=()=>{musicOn=!musicOn;store.set('lb-music',musicOn);sndI();musicOn?startMusic():stopMusic()};
+const buzz=p=>{if(!OPT.haptics)return;try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
+
+// ===== mobile keyboard =====
+if(window.visualViewport){const vv=visualViewport,kb=()=>{const k=Math.max(0,innerHeight-vv.height-vv.offsetTop);root.style.setProperty('--kb',k+'px')};vv.addEventListener('resize',kb);vv.addEventListener('scroll',kb)}
+
+// ===== progress =====
+const dayStr=d=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Dubai'}).format(d);
+const yday=()=>dayStr(new Date(Date.now()-864e5));
+const weekId=()=>{const d=new Date(today()+'T00:00:00Z'),wd=(d.getUTCDay()+6)%7;return new Date(d-wd*864e5).toISOString().slice(0,10)};
+const SEASON=2600;
+const seasonTotal=()=>save.week&&save.week.id===weekId()?Object.values(save.week.days).reduce((a,b)=>a+b,0):0;
+const TITLES=[['root','Rootwalker','Finish your first climb'],['cloud','Cloudpiercer','Reach the Cloud Veil'],['crown','Crownbearer','Reach the Crown'],['lore','Lorekeeper','Give 5 Lord answers in total'],['streak','Unbroken','Climb the daily 7 days in a row'],['deep','Deep Delver','Score 300 or more in hard mode'],['season','Ascendant','Gather 2,600 lore in one week']];
+function earn(s,run){const got=[],has=id=>save.titles.includes(id),add=id=>{if(!has(id)){save.titles.push(id);got.push(id)}};
+ add('root');if(s>=420)add('cloud');if(s>=640)add('crown');if(save.stats.lords>=5)add('lore');if(save.stats.streak>=7)add('streak');if(run.hard&&s>=300)add('deep');if(seasonTotal()>=SEASON)add('season');
+ if(!save.title&&got.length)save.title=got.at(-1);return got}
+const tname=id=>(TITLES.find(x=>x[0]===id)||[,''])[1];
+
+// ===== game =====
+const LOG=$('log'),inp=$('in'),F=$('f'),GO=$('go'),NX=$('nx');
+let st=null,rd=null,timer=null,busy=false;
+const total=()=>st?st.res.reduce((s,r)=>s+T[r.tier].s,0):0;
+const lmOf=s=>[...LMS].reverse().find(z=>s>=z[0]);
+const show=(id,on)=>$(id).classList.toggle('on',on);
+const line=(h,cls='n',who)=>{const d=document.createElement('div');d.className='ln '+cls;d.innerHTML=(who?`<b>${esc(who)}</b>`:'')+h;LOG.appendChild(d);LOG.scrollTop=LOG.scrollHeight;return d};
+const pct=s=>Math.pow(Math.min(1,s/TOPS),.9)*100;
+$('lms').innerHTML=LMS.map(([s,n])=>`<div class="lm" data-s="${s}" style="bottom:${pct(s)}%"><i></i><span>${n}</span></div>`).join('');
+const metres=s=>Math.round(pct(s)*14.8);
+function rail(s){const z=lmOf(s);$('mk').style.bottom=pct(s)+'%';document.querySelectorAll('.lm').forEach(e=>{const v=+e.dataset.s;e.classList.toggle('on',s>=v);e.classList.toggle('cur',v===z[0])})}
+function hud(){const s=total(),z=lmOf(s);$('held').textContent=st.held?` +${st.held}`:'';$('fl').innerHTML=Array.from({length:Math.max(maxFl(),st.flask)},(_,i)=>`<i class="${i<st.flask?'f':''}"></i>`).join('');$('alt').textContent=`${z[1]} · ${metres(s)} m${st.hard?' · Hard':''}`;$('ttl2').textContent=save.title?tname(save.title):'';rail(s);
+ $('pips').innerHTML=Array.from({length:ROUNDS},(_,i)=>{const r=st.res[i];return`<i class="${i===st.i&&!r?'cur':''}" style="${r?`background:${T[r.tier].c};box-shadow:0 0 8px ${T[r.tier].c}`:''}"></i>`}).join('')}
+function pills(){const ok=rd&&!busy&&!rd.asking;$('sumb').disabled=!ok||rd.sum||(save.emb<SUM&&!(st&&st.eye));$('linb').disabled=!ok||rd.lin||save.emb<LIN;$('sumb').classList.toggle('used',!!(rd&&rd.sum));$('linb').classList.toggle('used',!!(rd&&rd.lin))}
+const spend=n=>{save.emb-=n;persist();gear()};
+async function typeQ(s){const q=$('q');q.textContent='';for(let i=0;i<=s.length;i++){q.textContent=s.slice(0,i);if(i%3===0)tick();const sp=RM||OPT.speed==='instant'?0:OPT.speed==='fast'?5:16;if(OPT.speed==='instant'){q.textContent=s;break}await wait(sp)}}
+const ov=(t,c,sub)=>{$('ov').innerHTML=`<div><div class="t" style="color:${c}">${t}</div>${sub?`<div class="s">${sub}</div>`:''}</div>`};
+let lastLm='';
+function toast(){const z=lmOf(total());if(z[1]===lastLm)return;lastLm=z[1];$('tn').textContent=z[1];$('toast').classList.add('on');setTimeout(()=>$('toast').classList.remove('on'),2600)}
+const dayKey=()=>'lb2-day-'+(save.hard?'h-':'')+today();
+const allOff=()=>['home','end','shop','stats','modal','season','grc','merch','chl','finS'].forEach(id=>show(id,false));
+
+function home(){
+ clearInterval(timer);st=null;rd=null;mode='home';body.classList.remove('play','done');$('allies').classList.remove('on');
+ allOff();gear();LOG.innerHTML='';$('q').textContent='';inp.disabled=true;GO.disabled=true;
+ const S2=save.stats;if(S2.last&&S2.last!==today()&&S2.last!==yday()&&S2.streak){S2.streak=0;persist()}const done=store.get(dayKey()),sea=seasonTotal();
+ $('hm').innerHTML=`<h1 class="ttl one">Lorebound</h1><div class="rule"></div>
+ <p class="sub">Climb the Great Tree with what you know. Every rare answer carries your light higher, toward the crown.</p>
+ <div class="strip"><span><b>${S2.streak}</b>day streak</span><span><b>${metres(S2.best)} m</b>best climb</span><span><b>${sea}</b>of ${SEASON} this week</span></div>
+ ${save.title?`<p class="worn">${esc(tname(save.title))}</p>`:''}
+ ${done?`<button class="op" id="seeD">Today's ascent · complete<small>${done.score} lore · ${esc(lmOf(done.score)[1])}${save.hard?' · hard':''}</small></button>`:`<button class="op" id="day">Daily ascent ${dayNo()}<small>${save.hard?'Hard mode · common answers do not count':'The same seven for every traveler'}</small></button>`}
+ ${merchToday()?`<button class="op mer" id="mer">A wandering merchant has arrived<small>Rare wares, today only</small></button>`:``}
+ <button class="op" id="prac">Wander<small>Endless random climbs</small></button>
+ <button class="op" id="chb">Answer a challenge<small>Enter a code a friend sent you</small></button>
+ <button class="op" id="hard">Hard mode · ${save.hard?'On':'Off'}<small>${save.hard?'Common answers are refused · double embers':'Refuse the easy answers for double embers'}</small></button>
+ <button class="op" id="sea">Season climb<small>Your week of daily ascents, stacked</small></button>
+ <button class="op" id="shp">Light, trail & tree<small>${save.emb} embers held</small></button>
+ <button class="op" id="lvl">Rest at grace<small>Spend embers to grow stronger · level ${1+save.lv.vig+save.lv.mind+save.lv.arc}</small></button>
+ <button class="op" id="sts">Titles & record<small>${save.titles.length} of ${TITLES.length} titles</small></button>
+ <button class="op" id="sys">System<small>Sound, display and game options</small></button>
+ <p class="fine">Fan-made and unofficial. Not affiliated with FromSoftware or Bandai Namco. Original art and music. ${BANK.length} kinds of trial; rarity is hand-set from game knowledge, not live player data. Progress is kept in this browser.</p>`;
+ show('home',true);
+ $('prac').onclick=()=>start(false);$('chb').onclick=()=>chalIn();if($('mer'))$('mer').onclick=merchant;$('shp').onclick=()=>{tab='light';shop()};$('sts').onclick=stats;$('sea').onclick=season;$('lvl').onclick=grace;$('sys').onclick=()=>opts();
+ $('hard').onclick=()=>{save.hard=!save.hard;persist();tone(save.hard?220:440,.6,'sine',.04);home()};
+ if($('day'))$('day').onclick=()=>start(true);
+ if($('seeD'))$('seeD').onclick=()=>{st=done;results(true)};
+ setTimeout(()=>($('day')||$('seeD')).focus({preventScroll:true}),60)}
+let tab='light';
+const allItems=()=>[...SHOP.light,...SHOP.trail,...SHOP.tree];
+function shop(){
+ allOff();show('shop',true);tone(660,.3,'sine',.04);
+ const own=id=>save.own.includes(id),on=i=>save[tab]===i.id;
+ const tsw={faint:'radial-gradient(circle,rgba(255,235,190,.5),transparent 60%)',ember:'radial-gradient(circle at 30% 60%,#ff8c3c 0 3px,transparent 4px),radial-gradient(circle at 60% 40%,#ffb060 0 2px,transparent 3px),radial-gradient(circle at 75% 70%,#ff8c3c 0 2px,transparent 3px)',star:'radial-gradient(circle at 30% 40%,#fff 0 2px,transparent 3px),radial-gradient(circle at 65% 60%,#e6ecff 0 2px,transparent 3px),radial-gradient(circle at 50% 25%,#fff 0 1px,transparent 2px)',petal:'linear-gradient(30deg,transparent 40%,#ffd66b 40% 55%,transparent 55%),linear-gradient(-20deg,transparent 60%,#ffe8a0 60% 70%,transparent 70%)',moth:'radial-gradient(ellipse 6px 3px at 35% 45%,#fff 90%,transparent),radial-gradient(ellipse 5px 3px at 65% 60%,#eef 90%,transparent)',rune:'linear-gradient(45deg,transparent 46%,#ffd66b 46% 54%,transparent 54%),linear-gradient(-45deg,transparent 46%,#ffd66b 46% 54%,transparent 54%)'};
+ const sw=i=>tab==='light'?`radial-gradient(circle,#fff 0 8%,${i.v} 22%,transparent 70%),#0f0d07`:tab==='trail'?tsw[i.v]+',#0f0d07':`linear-gradient(#e2bc62,#8a7438)`;
+ $('sm').innerHTML=`<h2 class="ttl" style="font-size:clamp(30px,7vw,48px)">Attunement</h2><div class="rule"></div><p class="sub" style="margin-bottom:12px">${save.emb} embers held. A strong climb earns 250 to 450.</p>
+ <div class="tabs">${['light','trail','tree'].map(t=>`<button data-t="${t}" aria-pressed="${tab===t}">${t[0].toUpperCase()+t.slice(1)}</button>`).join('')}</div>
+ <div class="grid">${SHOP[tab].filter(i=>!i.m||own(i.id)).map(i=>`<div class="it ${on(i)?'eq':''}"><div class="sw" style="background:${sw(i)};${tab==='tree'?`filter:${i.v}`:''}"></div><b>${esc(i.n)}</b>
+ <button data-id="${i.id}" class="${on(i)?'eqd':''}" ${!own(i.id)&&save.emb<i.p?'disabled':''}>${on(i)?'Equipped':own(i.id)?'Equip':i.p?i.p+' embers':'Free'}</button></div>`).join('')}</div>
+ <button class="op" id="sback" style="margin-top:14px">Return</button>`;
+ $('sm').querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{tab=b.dataset.t;shop()});
+ $('sm').querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>{const i=SHOP[tab].find(x=>x.id===b.dataset.id);
+  if(!own(i.id)){if(save.emb<i.p)return;save.emb-=i.p;save.own.push(i.id);bell();buzz(30)}else tone(880,.3,'sine',.03);
+  save[tab]=i.id;persist();gear();shop()});
+ $('sback').onclick=home}
+const STATS=[['vig','Vigor','One more golden flask per climb. Flasks let you retry a trial when time runs out.',3],['mind','Mind','Three more seconds on every trial.',5],['arc','Arcane','Ten percent more embers from every answer.',5]];
+const lvCost=()=>80+(save.lv.vig+save.lv.mind+save.lv.arc)*40;
+function grace(){
+ allOff();show('grc',true);toll(293.7,.04);const L=1+save.lv.vig+save.lv.mind+save.lv.arc,c=lvCost();
+ $('gm').innerHTML=`<div class="gl"></div><h2 class="ttl" style="font-size:clamp(28px,6.5vw,44px)">Rest at grace</h2><div class="rule"></div>
+ <div class="strip"><span><b>${L}</b>level</span><span><b>${save.emb}</b>embers held</span><span><b>${c}</b>to level up</span></div>
+ <div class="lv">${STATS.map(([k,n,d,cap])=>{const v=save.lv[k],max=v>=cap;return`<div><span><b>${n} <i>${v}</i><em>/ ${cap}</em></b><small>${d}</small></span><button data-k="${k}" ${max||save.emb<c?'disabled':''}>${max?'Max':'Raise'}</button></div>`}).join('')}</div>
+ <p class="fine">Flasks: ${maxFl()} · Time per trial: ${Math.round(MSx()/1000)}s · Ember gain: ×${emMult().toFixed(1)}</p>
+ <button class="op" id="gb">Leave grace</button>`;
+ $('gm').querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{const k=b.dataset.k,c2=lvCost();if(save.emb<c2)return;save.emb-=c2;save.lv[k]++;persist();gear();rise(3);buzz(40);grace()});
+ $('gb').onclick=home}
+let optTab='sound',resetArm=false;
+function opts(from){
+ if(from==='play'&&rd&&!busy&&!rd.paused&&!rd.asking){rd.paused=rd.end-Date.now()}
+ show('opt',true);
+ const sl=(k,n)=>`<label class="orow"><span>${n}</span><input type="range" min="0" max="10" step="1" value="${Math.round(OPT[k]*10)}" data-v="${k}"><b id="ov-${k}">${Math.round(OPT[k]*10)}</b></label>`;
+ const seg=(k,n,vals)=>`<div class="orow"><span>${n}</span><div class="seg">${vals.map(([v,l])=>`<button data-s="${k}" data-x="${v}" aria-pressed="${OPT[k]===v}">${l}</button>`).join('')}</div></div>`;
+ const body2=optTab==='sound'?sl('master','Master volume')+sl('music','Music')+sl('sfx','Sound effects')+sl('amb','Ambience')
+  :optTab==='display'?seg('speed','Text speed',[['normal','Normal'],['fast','Fast'],['instant','Instant']])+seg('motion','Motion',[['full','Full'],['reduced','Reduced']])
+  :seg('haptics','Vibration',[[true,'On'],[false,'Off']])+`<div class="orow"><span>Erase all progress</span><button class="btn sm" id="rst">${resetArm?'Tap again to erase':'Erase'}</button></div>`;
+ $('om').innerHTML=`<h2 class="ttl" style="font-size:clamp(28px,6.5vw,44px)">System</h2><div class="rule"></div>
+ <div class="tabs">${[['sound','Sound'],['display','Display'],['game','Game']].map(([t,l])=>`<button data-t="${t}" aria-pressed="${optTab===t}">${l}</button>`).join('')}</div>
+ <div class="olist">${body2}</div><button class="op" id="ob">Return</button>`;
+ $('om').querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{optTab=b.dataset.t;resetArm=false;tone(880,.2,'sine',.02);opts()});
+ $('om').querySelectorAll('[data-v]').forEach(i=>i.oninput=()=>{const k=i.dataset.v;OPT[k]=i.value/10;$('ov-'+k).textContent=i.value;saveOpt();actx();applyVol();if(k==='sfx'||k==='master')tick()});
+ $('om').querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{const k=b.dataset.s;let v=b.dataset.x;if(v==='true')v=true;if(v==='false')v=false;OPT[k]=v;saveOpt();if(k==='motion')RM=SYSRM||v==='reduced';if(k==='haptics'&&v)buzz(30);tone(880,.2,'sine',.02);opts()});
+ if($('rst'))$('rst').onclick=()=>{if(!resetArm){resetArm=true;opts();return}try{['lb2-save','lb-save'].forEach(k=>localStorage.removeItem(k));Object.keys(localStorage).filter(k=>k.startsWith('lb2-day-')).forEach(k=>localStorage.removeItem(k))}catch(e){}location.reload()};
+ $('ob').onclick=()=>{show('opt',false);resetArm=false;if(rd&&rd.paused){rd.end=Date.now()+rd.paused;rd.paused=0;inp.focus({preventScroll:true})}}}
+const saveOpt=()=>store.set('lb-opts',OPT);
+$('cog').onclick=()=>opts(body.classList.contains('play')?'play':'');
+function stats(){
+ allOff();show('stats',true);const S2=save.stats,tot=Math.max(1,ORDER.reduce((a,k)=>a+(S2.tiers[k]||0),0));
+ $('stm').innerHTML=`<h2 class="ttl" style="font-size:clamp(30px,7vw,48px)">Record</h2><div class="rule"></div>
+ <div class="strip"><span><b>${S2.played}</b>climbs</span><span><b>${S2.streak}</b>day streak</span><span><b>${metres(S2.best)} m</b>best</span></div>
+ <div class="bars">${[...ORDER].reverse().map(k=>{const n=S2.tiers[k]||0;return`<div class="br"><span style="color:${T[k].c}">${T[k].n}</span><i><em style="width:${n/tot*100}%;background:${T[k].c}"></em></i><b>${n}</b></div>`}).join('')}</div>
+ <h3 class="h3">Titles</h3>
+ <div class="tl">${TITLES.map(([id,n,d])=>{const has=save.titles.includes(id);return`<div class="${has?'has':''}"><span><b>${n}</b><small>${d}</small></span>${has?`<button data-ti="${id}" class="${save.title===id?'eqd':''}">${save.title===id?'Worn':'Wear'}</button>`:'<em>Locked</em>'}</div>`}).join('')}</div>
+ <button class="op" id="stb" style="margin-top:10px">Return</button>`;
+ $('stm').querySelectorAll('[data-ti]').forEach(b=>b.onclick=()=>{save.title=b.dataset.ti;persist();tone(660,.5,'sine',.04);stats()});
+ $('stb').onclick=home}
+function season(){
+ allOff();mode='play';body.classList.add('done');const s=seasonTotal(),eq=Math.min(TOPS,s/SEASON*TOPS);wisp=climbY(0);wispT=climbY(eq);rail(eq);actx();startMusic();bell();
+ const days=save.week&&save.week.id===weekId()?Object.entries(save.week.days).sort():[];
+ $('sem').innerHTML=`<div class="rk">Season climb</div><div class="big" style="font-size:clamp(40px,8vw,64px)">${s} <span style="font-size:.4em;color:var(--soft)">/ ${SEASON}</span></div>
+ <p class="fine" style="margin:6px 0 10px">Every daily ascent this week (Monday to Sunday) adds to one long climb. Reached: ${esc(lmOf(eq)[1])}.</p>
+ ${days.length?`<div class="dl">${days.map(([d,v])=>`<span><small>${esc(d.slice(5))}</small>${v}</span>`).join('')}</div>`:'<p class="fine">No daily ascents yet this week.</p>'}
+ <button class="op" id="seb">Return</button>`;
+ show('season',true);$('seb').onclick=()=>{body.classList.remove('done');home()}}
+async function start(daily,chal){
+ actx();bell();startMusic();allOff();show('load',true);
+ $('tip').textContent=TIPS[Math.floor(Math.random()*TIPS.length)];$('lb').style.width='0';requestAnimationFrame(()=>requestAnimationFrame(()=>$('lb').style.width='100%'));
+ const seed=chal?chal.seed:daily?Number(today().replace(/-/g,''))+(save.hard?7:0):Math.floor(Math.random()*1e9),r=rng(seed);
+ st={daily,hard:save.hard,day:dayNo(),qs:shuf(BANK.length,r).slice(0,ROUNDS),i:0,res:[],used:0,fer:0,bonus:0,crowned:false,flask:maxFl(),held:0,dropped:0,lost:0,lm:'The Roots'};MS=MSx();dropY=null;st.seed=seed;if(chal){st.chal=chal;st.hard=!!chal.hard}const iv=save.inv;st.flask+=iv.flask;MS+=iv.dust*5000;st.eye=iv.eye>0;const used=[iv.flask&&`${iv.flask} spare flask${iv.flask>1?'s':''}`,iv.dust&&'hourglass dust',iv.eye&&`a seer's eye`].filter(Boolean);save.inv={flask:0,dust:0,eye:0};persist();st.items=used;
+ mode='play';wisp=wispT=climbY(0);trail=[];lastLm='';
+ await wait(1900);show('load',false);LOG.innerHTML='';body.classList.add('play');hud();toast();round();if(st.items.length)setTimeout(()=>line(`From the merchant: ${st.items.join(', ')}.`,'h','Pack'),400);if(st.chal)setTimeout(()=>line(`Challenge: beat ${st.chal.score} lore on these same seven trials.`,'h','Challenge'),300)}
+async function round(){
+ NX.style.display='none';GO.style.display='';
+ const q=BANK[st.qs[st.i]];rd={q,sum:false,lin:false};busy=true;pills();hud();
+ $('trial').textContent=`Trial ${st.i+1} of ${ROUNDS}`;$('clock').textContent=Math.round(MS/1000);$('clock').classList.remove('low');$('tb').style.width='100%';
+ inp.disabled=true;GO.disabled=true;LOG.innerHTML='';
+ await typeQ(q[0]);
+ inp.disabled=false;GO.disabled=false;inp.value='';inp.focus({preventScroll:true});busy=false;pills();
+ rd.end=Date.now()+MS;const tries=[];let lastS=99;
+ const finish=(a,typed)=>{if(busy)return;busy=true;clearInterval(timer);inp.disabled=true;GO.disabled=true;pills();$('allies').classList.remove('on');
+  const best=['lord','demigod','champion'].map(t=>q[2].filter(x=>x.tier===t)).find(l=>l.length)||[];
+  st.res.push({q:q[0],typed:typed||'',ans:a?a.answer:'',tier:a?a.tier:'miss',hint:rd.sum,best:best.map(x=>x.answer).slice(0,4),bestT:best.length?best[0].tier:'champion',lore:q[3]||''});reveal()};
+ F.onsubmit=e=>{e.preventDefault();if(busy)return;const v=inp.value.trim();if(!v)return;inp.value='';const b=line(esc(v),'me');tone(700,.15,'sine',.03);const r=match(v,q[2]);
+  if(r.a){if(st.hard&&r.a.tier==='wanderer'){b.classList.add('x');line(`${esc(r.a.answer)} is too common for hard mode. Dig deeper.`,'sys');tone(130,.4,'triangle',.05,0,90);return}
+   if(norm(v)!==norm(r.a.answer)){b.innerHTML=`<s>${esc(v)}</s> <span class="fix">${esc(r.a.answer)}</span>`;inp.value=r.a.answer;inp.classList.add('fixd');setTimeout(()=>{inp.value='';inp.classList.remove('fixd')},900);tone(1320,.25,'sine',.03);tone(1760,.3,'sine',.02,.08)}return finish(r.a,v)}
+  tries.push(v);b.classList.add('x');tone(130,.4,'triangle',.05,0,90);F.classList.remove('bad');void F.offsetWidth;F.classList.add('bad');buzz(40);
+  if(r.amb)line(`Which do you mean? ${r.amb.map(a=>esc(a.answer)).join(' or ')}`,'sys')};
+ const flaskAsk=()=>{clearInterval(timer);inp.disabled=true;GO.disabled=true;rd.asking=true;$('allies').classList.remove('on');pills();
+  const d=line(`Out of time. Drink a flask to retry with 12 seconds? <span class="fq"><button class="btn sm" id="fy">Drink · ${st.flask} left</button><button class="btn sm" id="fn">Let go</button></span>`,'h','Flask');
+  const done=y=>{if(!rd.asking)return;rd.asking=false;pills();d.querySelector('.fq').remove();if(y){st.flask--;rd.drank=true;gulp();buzz(30);hud();line('Warmth returns. Try again.','sys');rd.end=Date.now()+12000;inp.disabled=false;GO.disabled=false;inp.focus({preventScroll:true});runT()}else{line('The light fades.','sys');finish(null,tries.at(-1))}};
+  $('fy').onclick=()=>done(true);$('fn').onclick=()=>done(false);$('fy').focus({preventScroll:true});setTimeout(()=>{if(rd&&rd.asking&&!rd.paused)done(false)},10000)};
+ const runT=()=>{clearInterval(timer);timer=setInterval(()=>{if(rd.paused)return;const left=Math.max(0,rd.end-Date.now()),sec=Math.ceil(left/1000);$('tb').style.width=Math.min(100,left/MS*100)+'%';$('clock').textContent=sec;
+  $('clock').classList.toggle('low',sec<=5);if(sec<=5&&sec!==lastS&&sec>0)tone(440,.2,'sine',.04);lastS=sec;
+  if(!left){if(st.flask>0&&!rd.drank)flaskAsk();else{line('The light fades.','sys');finish(null,tries.at(-1))}}},100)};
+ rd.runT=runT;runT()}
+addEventListener('keydown',e=>{if(e.key==='Enter'&&NX.style.display==='block'&&document.activeElement!==NX&&!document.querySelector('.scr.on')){e.preventDefault();NX.click()}});
+$('linb').onclick=()=>{if(!rd||busy||rd.asking||rd.lin||save.emb<LIN)return;rd.lin=true;spend(LIN);rd.end+=10000;st.used+=LIN;line('Time lingers · +10 seconds','sys');tone(660,1,'sine',.04);pills();inp.focus()};
+$('sumb').onclick=()=>{if(!rd||busy||rd.asking||rd.sum||(save.emb<SUM&&!st.eye))return;
+ $('alist').innerHTML=`<p class="ln sys" style="margin:0 0 8px 4px">Costs ${SUM} embers. Choose one who knows this subject.</p>`+ALLIES.map(a=>{const gd=a.k.includes(rd.q[1]);return`<button class="al" data-a="${a.id}" style="--c:${a.c}"><span class="g"></span><span><b>${esc(a.n)}</b><small>${esc(a.r)}</small></span><em class="${gd?'y':''}">${gd?'Knows this':'A long shot'}</em></button>`}).join('');
+ $('allies').classList.add('on');$('alist').querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>summon(ALLIES.find(a=>a.id===b.dataset.a)))};
+$('ax').onclick=()=>{$('allies').classList.remove('on');inp.focus()};
+const mask=(s,rv)=>[...s].map((c,i)=>/[a-z0-9]/i.test(c)?(i===0||rv(i)?c.toUpperCase():'_'):c===' '?' / ':c).join(' ');
+async function summon(a){
+ if(!rd||busy||rd.sum)return;rd.sum=true;if(st.eye){st.eye=false;line(`The seer's eye opens. This summon is free.`,'sys')}else{spend(SUM);st.used+=SUM}pills();$('allies').classList.remove('on');
+ const good=a.k.includes(rd.q[1]),pool=rd.q[2];bell();line('A spirit takes shape…','sys');await wait(1000);
+ let x,code;
+ if(good){const src=['lord','demigod','champion'].map(t=>pool.filter(p=>p.tier===t)).find(l=>l.length)||pool;x=src[Math.floor(Math.random()*src.length)];const L=x.answer.length;code=mask(x.answer,i=>i===L-1||(L>6&&i%3===0))}
+ else{const mid=pool.filter(p=>p.tier==='knight'||p.tier==='champion'),src=mid.length?mid:pool;x=src[Math.floor(Math.random()*src.length)];code=mask(x.answer,()=>false)}
+ if(busy)return;line(`${esc(good?a.hi:a.lo)}<code>${esc(code)}</code>`,'h',a.n);inp.focus()}
+async function spin(tier){const q=$('q');for(let i=0;i<12;i++){const k=ORDER[1+i%5];q.innerHTML=`<span style="color:${T[k].c};opacity:.55">${T[k].n}</span>`;tick();await wait(RM?0:45+i*6)}const t=T[tier];q.innerHTML=`<span style="color:${t.c}">${t.n}</span> <span style="font-size:.7em;color:${t.c}">${dia(t.st)}</span>`}
+function crownMoment(){bloom=1;gust(160);shk=8;buzz([60,40,160]);rise(5);ov('The Crown','#fff6d6','You stand among the golden boughs')}
+async function reveal(){
+ const r=st.res.at(-1),t=T[r.tier],lastQ=st.i===ROUNDS-1;
+ await spin(r.tier);
+ if(r.tier==='miss'){st.fer=0;if(st.dropped>0){st.lost+=st.dropped;line(`Your fallen embers (${st.dropped}) crumble to ash.`,'sys')}st.dropped=st.held;st.held=0;dropY=st.dropped>0?wisp:null;if(st.dropped>0)setTimeout(()=>line(`You dropped ${st.dropped} embers. Answer the next trial to reclaim them.`,'h','Embers'),1200);fail();shk=14;buzz([80,50,80]);$('hurt').animate([{opacity:1},{opacity:0}],{duration:1600});ov('Slipped','#ff8a7a','Your grip fails');wispT-=H*.03;setTimeout(()=>wispT=climbY(total()),900)}
+ else{const s=t.st;st.fer=s>=3?st.fer+1:0;let bonus=0;if(st.fer>=2){bonus=st.fer*10;st.bonus+=bonus}r.bonus=bonus;const gain=Math.round((t.s+bonus)*emMult()*(st.hard?2:1));st.held+=gain;r.gain=gain;
+  if(st.dropped>0){const back=st.dropped;st.held+=back;st.dropped=0;dropY=null;setTimeout(()=>{line(`You reclaim ${back} lost embers.`,'h','Embers');burst(60);bell()},1300)}
+  const z=lmOf(total())[1];if(z!==st.lm){st.lm=z;const was=st.flask;st.flask=Math.max(st.flask,maxFl());setTimeout(()=>{line(`Grace found at ${esc(z)}. ${st.flask>was?'Your flasks are refilled.':'You rest a moment.'}`,'h','Grace');toll(293.7,.04);hud()},1800)}
+  const before=metres(total()-t.s);wispT=climbY(total());rise(s);burst(20+s*30);buzz(s>=4?[40,30,90]:30);if(s>=4)shk=6;if(s===5)bloom=.5;
+  ov(s===5?'Ascended':t.n,t.c,`+${metres(total())-before} m · +${gain} embers${bonus?' · fervor':''}`);
+  if(total()>=640&&!st.crowned){st.crowned=true;setTimeout(crownMoment,2700)}}
+ hud();setTimeout(toast,1500);await wait(900);
+ line(r.tier==='miss'?'Your words find no hold.':`<em>${esc(r.ans)}</em>. ${t.t}`,'n');
+ line(`Rarest answers: <em style="color:${T[r.bestT].c}">${esc(r.best.join(', '))}</em>`,'n');
+ if(r.lore)line(`<span class="lore">${esc(r.lore)}</span>`,'n','Lore');
+ GO.style.display='none';NX.textContent=lastQ?'Reach the summit':'Onward';NX.style.display='block';NX.focus({preventScroll:true});
+ NX.onclick=()=>{tone(523,.6,'sine',.04);NX.style.display='none';if(lastQ)finishRun();else{st.i++;round()}}}
+function finishRun(){
+ st.score=total();const earned=st.held;save.emb+=earned;st.earned=earned;st.lost+=st.dropped;st.dropped=0;dropY=null;
+ const S2=save.stats;S2.played++;S2.best=Math.max(S2.best,st.score);st.res.forEach(r=>{S2.tiers[r.tier]=(S2.tiers[r.tier]||0)+1;if(r.tier==='lord')S2.lords++});
+ if(st.daily&&!st.chal){const td=today();if(S2.last!==td){S2.streak=S2.last===yday()?S2.streak+1:1;S2.last=td}
+  if(!save.week||save.week.id!==weekId())save.week={id:weekId(),days:{}};save.week.days[td]=Math.max(save.week.days[td]||0,st.score);store.set(dayKey(),st)}
+ st.newT=earn(st.score,st);persist();gear();if(st.score>=640)finale();else results()}
+const WARES=[{id:'flask',n:'Spare flask',d:'One extra golden flask on your next climb.',p:90,inv:1},{id:'dust',n:'Hourglass dust',d:'Five more seconds on every trial of your next climb.',p:80,inv:1},{id:'eye',n:`Seer's eye`,d:'Your first summon next climb is free.',p:70,inv:1},{id:'t-black',n:'Black flame trail',d:'A trail of violet-black fire.',p:600},{id:'t-moon',n:'Moonlit motes trail',d:'Cold blue light drifts behind you.',p:500},{id:'t-crim',n:'Crimson rain trail',d:'Red droplets fall from your light.',p:550},{id:'w-abyss',n:'Abyssal light',d:'Your light burns deep violet.',p:700},{id:'w-ember',n:'Dying ember light',d:'A low, orange glow.',p:650}];
+const merchToday=()=>rng(Number(today().replace(/-/g,''))*7+3)()<.45;
+const wares=()=>{const r=rng(Number(today().replace(/-/g,''))*13+1),c=WARES.filter(w=>w.inv),k=WARES.filter(w=>!w.inv);const a=c[Math.floor(r()*c.length)],rest=c.filter(x=>x!==a),b=rest[Math.floor(r()*rest.length)],d=k[Math.floor(r()*k.length)];return[a,b,d]};
+function merchant(){
+ allOff();show('merch',true);tone(220,1.2,'triangle',.04);toll(110,.03,.3);const bought=save.mb[today()]||[];
+ $('mcm').innerHTML=`<div class="lant"></div><h2 class="ttl" style="font-size:clamp(26px,6vw,42px)">Wandering merchant</h2><div class="rule"></div>
+ <p class="sub" style="margin-bottom:12px">"Strange times to be climbing, friend. Take a look. I won't be here tomorrow."</p>
+ <div class="lv">${wares().map(w=>{const own=!w.inv&&save.own.includes(w.id),got=bought.includes(w.id);return`<div><span><b>${esc(w.n)}</b><small>${esc(w.d)}${w.inv&&save.inv[w.id]?` You hold ${save.inv[w.id]}.`:''}</small></span><button data-w="${w.id}" ${own||got||save.emb<w.p?'disabled':''}>${own?'Owned':got?'Sold':w.p+' embers'}</button></div>`}).join('')}</div>
+ <p class="fine">${save.emb} embers held. Pack items are used up on your next climb.</p><button class="op" id="mcb">Leave</button>`;
+ $('mcm').querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{const w=WARES.find(x=>x.id===b.dataset.w);if(save.emb<w.p)return;save.emb-=w.p;if(w.inv)save.inv[w.id]++;else save.own.push(w.id);(save.mb[today()]=save.mb[today()]||[]).push(w.id);persist();gear();bell();buzz(30);merchant()});
+ $('mcb').onclick=home}
+const enc=(st2,s2)=>`c-${st2.seed.toString(36)}-${s2.toString(36)}${st2.hard?'-h':''}`;
+function dec(str){const m=/^c-([0-9a-z]+)-([0-9a-z]+)(-h)?$/i.exec(String(str).trim().replace(/^.*#/,''));if(!m)return null;const seed=parseInt(m[1],36),score=parseInt(m[2],36);if(!(seed>=0)||!(score>=0)||score>700)return null;return{seed,score,hard:!!m[3]}}
+function chalShare(s2){const code=enc(st,s2),link=location.href.split('#')[0]+'#'+code,text=`I climbed ${metres(s2)} m (${s2} lore) in Lorebound. Same seven trials, can you beat me?\nCode: ${code}\n${link}`;
+ $('mm').innerHTML=`<h2 class="ttl" style="font-size:clamp(26px,6vw,40px)">Challenge</h2><div class="rule"></div><p class="sub" style="margin-bottom:8px">Your friend climbs the exact same seven trials${st.hard?' in hard mode':''} and tries to beat ${s2} lore.</p><p class="code">${esc(code)}</p><div class="row"><button class="btn" id="ccl">Copy link</button><button class="btn" id="ccc">Copy code</button><button class="btn" id="mx">Close</button></div><p class="fine" id="mmsg">On the title screen they choose Answer a challenge and paste the code, or just open the link.</p>`;
+ show('modal',true);const cp=async(t2,msg)=>{try{await navigator.clipboard.writeText(t2);$('mmsg').textContent=msg}catch(e){$('mmsg').textContent=t2}};
+ $('ccl').onclick=()=>cp(text,'Link and message copied.');$('ccc').onclick=()=>cp(code,'Code copied.');$('mx').onclick=()=>show('modal',false)}
+function chalIn(pre){allOff();show('chl',true);
+ $('chm').innerHTML=`<h2 class="ttl" style="font-size:clamp(26px,6vw,40px)">Answer a challenge</h2><div class="rule"></div><p class="sub" style="margin-bottom:10px">${pre?`A friend climbed <b style="color:var(--gold2);font-style:normal">${pre.score} lore</b>${pre.hard?' in hard mode':''}. Same seven trials. Beat them.`:'Paste the code a friend sent you.'}</p>
+ ${pre?'':`<input id="chi" class="chi" placeholder="c-xxxxxx-xx" autocapitalize="off" spellcheck="false" aria-label="Challenge code"><p class="fine" id="chm2"></p>`}
+ <button class="op" id="chgo">Accept the challenge</button><button class="op" id="chx">Return</button>`;
+ const clr=()=>{try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}};
+ $('chx').onclick=()=>{clr();home()};
+ $('chgo').onclick=()=>{const c=pre||dec($('chi').value);if(!c){$('chm2').textContent='That code does not look right.';return}clr();start(false,c)}}
+function finale(){
+ body.classList.remove('play');allOff();mode='finale';ZT=Math.min(1,H/(WH*1.02));bloom=.6;gust(120);rise(5);setTimeout(()=>{bloom=1;toll(146.8,.07);choir(293.7,ac.currentTime,6,.05);choir(440,ac.currentTime+.4,6,.04);buzz([60,40,200])},2200);
+ const best=st.res.filter(r=>r.ans).sort((a,b)=>T[b.tier].s-T[a.tier].s)[0],slips=st.res.filter(r=>r.tier==='miss').length;
+ const L=[['The Crown is reached','c'],[`${st.score} lore gathered`],[`${st.earned} embers banked`],[slips?`${slips} slip${slips>1?'s':''} along the way`:'Not a single slip'],best?[`Finest answer: ${best.ans}`]:null,['Crownbearer','t']].filter(Boolean);
+ $('fin').innerHTML=L.map(([t,c],i)=>`<p class="${c||''}" style="animation-delay:${3+i*1.1}s">${esc(t)}</p>`).join('')+`<button class="op" id="finb" style="animation-delay:${3+L.length*1.1+.4}s">Continue</button>`;
+ show('finS',true);$('finb').onclick=()=>{show('finS',false);ZT=1;mode='play';results()}}
+const rank=s=>s>=640?'Lord of the Crown':s>450?'Demigod':s>300?'Champion':s>150?'Knight':'Wanderer';
+function card(s){const c=document.createElement('canvas');c.width=1080;c.height=1350;const x=c.getContext('2d'),p=pct(s)/100;
+ const bg=x.createLinearGradient(0,0,0,1350);bg.addColorStop(0,'#f0d68c');bg.addColorStop(.45,'#b89a50');bg.addColorStop(1,'#1e1a0f');x.fillStyle=bg;x.fillRect(0,0,1080,1350);
+ const cr=x.createRadialGradient(540,260,0,540,260,620);cr.addColorStop(0,'rgba(255,250,225,.95)');cr.addColorStop(.4,'rgba(255,225,150,.35)');cr.addColorStop(1,'rgba(255,220,140,0)');x.fillStyle=cr;x.fillRect(0,0,1080,1350);
+ x.lineCap='round';for(let i=0;i<40;i++){const u=i/39*2-1;x.strokeStyle=i%2?'rgba(255,250,225,.7)':'rgba(120,95,40,.45)';x.lineWidth=2+((i*7)%4);x.beginPath();for(let y=1250;y>=150;y-=10){const f=Math.max(0,(560-y)/410),xx=540+u*(60+120*Math.exp(-(1250-y)/90))+u*Math.pow(f,1.4)*430+Math.sin(y*.012+i)*10;y===1250?x.moveTo(xx,y):x.lineTo(xx,y)}x.stroke()}
+ const ty=1170-p*900;x.strokeStyle='rgba(30,25,12,.5)';x.lineWidth=2;x.beginPath();x.moveTo(990,1170);x.lineTo(990,270);x.stroke();
+ x.font='600 22px Cinzel,Georgia,serif';x.textAlign='right';LMS.forEach(([v,n])=>{const yy=1170-pct(v)/100*900;x.fillStyle=s>=v?'#1c170b':'rgba(28,23,11,.45)';x.fillText(n,970,yy+7);x.fillRect(982,yy,16,2)});
+ x.save();x.translate(990,ty);x.rotate(Math.PI/4);x.shadowColor='#fff3c4';x.shadowBlur=30;x.fillStyle='#fffbe8';x.fillRect(-14,-14,28,28);x.restore();
+ x.textAlign='left';x.fillStyle='#1c170b';x.font='400 64px Cinzel,Georgia,serif';x.fillText('LOREBOUND',70,120);
+ x.font='italic 32px "EB Garamond",Georgia,serif';x.fillText(`${st.daily?'Daily ascent '+st.day:'Wandering'}${st.hard?' · hard mode':''}`,72,168);
+ x.fillStyle='#fffbe8';x.shadowColor='rgba(0,0,0,.6)';x.shadowBlur=14;x.font='400 120px Cinzel,Georgia,serif';x.fillText(metres(s)+' m',70,1110);
+ x.font='600 36px Cinzel,Georgia,serif';x.fillText(lmOf(s)[1]+' · '+rank(s),74,1170);x.shadowBlur=0;
+ st.res.forEach((r,i)=>{x.save();x.translate(96+i*62,1240);x.rotate(Math.PI/4);x.fillStyle=r.tier==='miss'?'#5a1f1f':T[r.tier].c;x.fillRect(-16,-16,32,32);x.restore();x.fillStyle='#1c170b';x.font='600 18px Cinzel';x.textAlign='center';x.fillText(T[r.tier].st||'×',96+i*62,1247);x.textAlign='left'});
+ return c}
+function sharePic(s,text){const c=card(s),url=c.toDataURL('image/png');
+ $('mm').innerHTML=`<img src="${url}" alt="Your climb record card"><p class="fine">Long-press or right-click the picture to save it.</p><div class="row"><button class="btn" id="cpi">Copy picture</button><button class="btn" id="cpt">Copy text</button><button class="btn" id="mx">Close</button></div><p class="fine" id="mmsg"></p>`;
+ show('modal',true);
+ $('cpi').onclick=async()=>{try{const b=await new Promise(r=>c.toBlob(r,'image/png'));await navigator.clipboard.write([new ClipboardItem({'image/png':b})]);$('mmsg').textContent='Picture copied.'}catch(e){$('mmsg').textContent='Your browser blocked copying pictures. Save it from the image instead.'}};
+ $('cpt').onclick=async()=>{try{await navigator.clipboard.writeText(text);$('mmsg').textContent='Text copied.'}catch(e){$('mmsg').textContent=text}};
+ $('mx').onclick=()=>show('modal',false)}
+function results(old){
+ body.classList.remove('play');body.classList.add('done');allOff();rd=null;$('allies').classList.remove('on');
+ const s=st.score??total(),z=lmOf(s),bonus=st.bonus||0;mode='play';wisp=wispT=climbY(s);rail(s);if(!old){bell();rise(5);if(s>=640)setTimeout(()=>{bloom=.8;gust(100)},600)}
+ const share=`Lorebound ${st.daily?'· Day '+st.day:'· Wandering'}${st.hard?' · Hard':''} 🌳\n${metres(s)} m · ${z[1]} · ${rank(s)}\n${st.res.map(r=>r.tier==='miss'?'✖':'◆'.repeat(T[r.tier].st)+(r.hint?'👻':'')).join('  ')}`;
+ const nt=(!old&&st.newT)||[];
+ $('em').innerHTML=`<p class="sub" style="margin:0 auto 6px">${st.daily?'Daily ascent '+st.day:'Wandering'}${st.hard?' · hard mode':''} · reached ${esc(z[1])}</p><div class="big">${metres(s)} m</div><div class="rk">${rank(s)} · ${s} lore</div><div class="rule"></div>
+ ${nt.length?`<div class="newt">${nt.map(id=>`<span>Title earned · <b>${esc(tname(id))}</b></span>`).join('')}</div>`:''}
+ <p class="fine" style="margin:0">${old?'Embers already claimed.':`Banked ${st.earned} embers${st.hard?' (doubled for hard mode)':''}${st.lost?`, lost ${st.lost} to falls`:''}. Now holding ${save.emb}.`}${st.used?` Spent ${st.used} on allies and time.`:''}${st.daily&&!old?` Streak: ${save.stats.streak} day${save.stats.streak>1?'s':''}.`:''}</p>
+ <ul class="res">${st.res.map(r=>{const t=T[r.tier];return`<li><span>${esc(r.q)}${r.hint?' · summoned':''}</span><span class="s" style="color:${t.c}">${t.st?'◆'.repeat(t.st):'Slipped'}</span><small>${r.ans?esc(r.ans)+' · '+t.n:'No answer'+(r.typed?` ("${esc(r.typed)}")`:'')} · rarest: ${esc(r.best.slice(0,3).join(', '))}</small></li>`}).join('')}</ul>
+ ${st.chal?`<p class="newt"><span>${s>st.chal.score?'You beat the challenge':s===st.chal.score?'A perfect tie':'The challenge stands'} · <b>${s} vs ${st.chal.score}</b></span></p>`:''}
+ <button class="op" id="cp">Share your climb<small>A picture card for the group chat</small></button>${st.seed!==undefined?`<button class="op" id="cc">Challenge a friend<small>They climb your exact seven trials</small></button>`:''}<button class="op" id="gs">Light, trail & tree<small>${save.emb} embers held</small></button><button class="op" id="bk">Title screen</button>`;
+ show('end',true);
+ $('bk').onclick=()=>{body.classList.remove('done');home()};$('gs').onclick=()=>{body.classList.remove('done');tab='light';shop()};
+ $('cp').onclick=()=>sharePic(s,share);if($('cc'))$('cc').onclick=()=>chalShare(s)}
+home();
+// ===== intro =====
+{const c=$('icv'),x=c.getContext('2d');let P=[],on=true;
+ const fz=()=>{c.width=innerWidth*Math.min(2,devicePixelRatio||1);c.height=innerHeight*Math.min(2,devicePixelRatio||1);x.setTransform(c.width/innerWidth,0,0,c.width/innerWidth,0,0)};fz();addEventListener('resize',fz);
+ const lp=()=>{if(!on)return;const w=innerWidth,h=innerHeight;x.clearRect(0,0,w,h);if(!RM&&P.length<70&&Math.random()<.4)P.push({x:w*(.3+Math.random()*.4),y:h+5,vx:(Math.random()-.5)*.4,vy:-.3-Math.random()*.8,s:.5+Math.random()*1.8,l:1,d:.002+Math.random()*.004});
+  x.globalCompositeOperation='lighter';for(const p of P){p.x+=p.vx+Math.sin(p.y/50)*.3;p.y+=p.vy;p.l-=p.d;x.fillStyle=`rgba(255,${170+Math.random()*60|0},90,${Math.max(0,p.l)*(.4+Math.random()*.5)})`;x.beginPath();x.arc(p.x,p.y,p.s,0,7);x.fill()}P=P.filter(p=>p.l>0);requestAnimationFrame(lp)};lp();
+ const btns=[$('ibeg'),$('isys')];let si=0;const sel=i=>{si=(i+btns.length)%btns.length;btns.forEach((b,j)=>b.classList.toggle('sel',j===si));btns[si].focus({preventScroll:true})};
+ btns.forEach((b,i)=>b.onmouseenter=()=>{if(si!==i){sel(i);try{actx();tick()}catch(e){}}});
+ const begin=()=>{if(!on)return;on=false;const hc=dec(location.hash);if(hc)setTimeout(()=>chalIn(hc),900);actx();toll(146.8,.08);choir(293.7,ac.currentTime,4,.04);startMusic();$('intro').classList.add('gone');buzz(40);setTimeout(()=>$('intro').remove(),1500)};
+ $('ibeg').onclick=begin;$('isys').onclick=()=>{actx();opts()};
+ addEventListener('keydown',e=>{if(!on||$('opt').classList.contains('on'))return;if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();sel(si+(e.key==='ArrowDown'?1:-1));actx();tick()}});
+}
+}
+</script>
+</body></html>
